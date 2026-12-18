@@ -1,0 +1,6 @@
+global:
+  env: local
+  otelEndpoint: ""
+
+api:
+  replicas: 1

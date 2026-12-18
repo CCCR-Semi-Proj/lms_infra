@@ -1,0 +1,32 @@
+# 이미지 태그는 앱 저장소의 release 워크플로가 갱신한다(<서비스>.image.tag).
+global:
+  env: aws
+  otelEndpoint: http://otel-collector.monitoring:4317
+
+api:
+  image:
+    repository: <계정>.dkr.ecr.ap-northeast-2.amazonaws.com/lms/api
+    tag: ""
+  replicas: 2
+  port: 8000
+
+web:
+  image:
+    repository: <계정>.dkr.ecr.ap-northeast-2.amazonaws.com/lms/web
+    tag: ""
+  replicas: 1
+  port: 80
+
+mcp:
+  image:
+    repository: <계정>.dkr.ecr.ap-northeast-2.amazonaws.com/lms/mcp
+    tag: ""
+  replicas: 1
+  port: 8080
+
+litellm:
+  image:
+    repository: <계정>.dkr.ecr.ap-northeast-2.amazonaws.com/lms/litellm
+    tag: ""
+  replicas: 1
+  port: 4000

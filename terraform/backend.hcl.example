@@ -1,0 +1,5 @@
+bucket       = "lms-<조이름>-tfstate"
+key          = "lms_infra/terraform.tfstate"
+region       = "ap-northeast-2"
+encrypt      = true
+use_lockfile = true

@@ -1,0 +1,19 @@
+# Terraform
+**/.terraform/*
+*.tfstate
+*.tfstate.*
+crash.log
+*.tfplan
+terraform.tfvars
+backend.hcl
+.terraform.lock.hcl.bak
+
+# 비밀값
+.env
+*.pem
+*.key
+
+# 기타
+.DS_Store
+.idea/
+.vscode/
