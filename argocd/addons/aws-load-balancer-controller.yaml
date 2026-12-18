@@ -1,0 +1,28 @@
+# <...> 값은 terraform output과 helm search repo로 확인해 채운다.
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: aws-load-balancer-controller
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://aws.github.io/eks-charts
+    chart: aws-load-balancer-controller
+    targetRevision: "3.8.0"   # 컨트롤러 v3.8.0 = policies/aws-load-balancer-controller.json 태그
+    helm:
+      valuesObject:
+        clusterName: "<cluster_name>"
+        region: ap-northeast-2
+        vpcId: "<vpc_id>"
+        serviceAccount:
+          name: aws-load-balancer-controller
+          annotations:
+            eks.amazonaws.com/role-arn: "<irsa_role_arns.alb-controller>"
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: kube-system
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true

@@ -1,0 +1,24 @@
+# PriorityClass, ClusterSecretStore 등 클러스터 공통 리소스(argocd/platform/)
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: platform
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/CCCR-Semi-Proj/lms_infra.git
+    targetRevision: main
+    path: argocd/platform
+  destination:
+    server: https://kubernetes.default.svc
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    retry:
+      limit: 10   # External Secrets CRD가 설치될 때까지 재시도
+      backoff:
+        duration: 30s
+        factor: 2
+        maxDuration: 5m

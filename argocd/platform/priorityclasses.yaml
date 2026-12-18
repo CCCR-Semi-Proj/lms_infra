@@ -1,0 +1,15 @@
+apiVersion: scheduling.k8s.io/v1
+kind: PriorityClass
+metadata:
+  name: lms-high
+value: 100000
+globalDefault: false
+description: "서비스 파드(web·api·MCP·LiteLLM). 워커 장애 시 먼저 자리를 차지한다."
+---
+apiVersion: scheduling.k8s.io/v1
+kind: PriorityClass
+metadata:
+  name: lms-low
+value: 1000
+globalDefault: false
+description: "운영 도구(Argo CD 제외 모니터링·n8n). 자원이 부족하면 먼저 Pending이 된다."
