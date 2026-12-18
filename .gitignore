@@ -4,6 +4,8 @@
 *.tfstate.*
 crash.log
 *.tfplan
+tfplan
+plan.txt
 terraform.tfvars
 backend.hcl
 .terraform.lock.hcl.bak

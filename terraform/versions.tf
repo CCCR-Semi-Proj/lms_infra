@@ -5,7 +5,7 @@ terraform {
   required_providers {
     aws = {
       source = "hashicorp/aws"
-      # 사용할 terraform-aws-modules 버전의 요구 사항에 맞춰 조정한다.
+      # eks 모듈 v21이 AWS provider 6.x를 요구한다.
       version = ">= 6.0, < 7.0"
     }
   }

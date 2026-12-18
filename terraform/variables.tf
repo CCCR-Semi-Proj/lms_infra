@@ -1,5 +1,6 @@
+# ---- 공통 ----
 variable "team" {
-  description = "조 이름(리소스 이름·태그 접두사)"
+  description = "조 이름. 리소스 이름·태그 접두사(lms-<team>)"
   type        = string
 }
 
@@ -13,6 +14,12 @@ variable "region" {
   default = "ap-northeast-2"
 }
 
+variable "github_org" {
+  type    = string
+  default = "CCCR-Semi-Proj"
+}
+
+# ---- 네트워크 ----
 variable "azs" {
   type    = list(string)
   default = ["ap-northeast-2a", "ap-northeast-2c"]
@@ -36,4 +43,63 @@ variable "app_subnets" {
 variable "data_subnets" {
   type    = list(string)
   default = ["10.0.64.0/24", "10.0.65.0/24"]
+}
+
+# ---- 도메인·비용 ----
+variable "domain_name" {
+  description = "가비아에 등록한 도메인(sjinfra.kr). 호스팅 영역은 Terraform이 만든다"
+  type        = string
+}
+
+variable "budget_amount_usd" {
+  description = "월 예산(USD)"
+  type        = number
+}
+
+variable "budget_emails" {
+  description = "예산 알림을 받을 이메일"
+  type        = list(string)
+}
+
+# ---- EKS ----
+variable "eks_version" {
+  description = "EKS 표준 지원 버전 중 최신(예: 1.33). 콘솔에서 확인 후 기입"
+  type        = string
+}
+
+variable "admin_cidrs" {
+  description = "EKS API 퍼블릭 엔드포인트에 접근할 조원 IP(/32)"
+  type        = list(string)
+}
+
+variable "node_instance_type" {
+  type    = string
+  default = "t3.large"
+}
+
+# ---- RDS ----
+variable "postgres_version" {
+  description = "pgvector를 지원하는 RDS PostgreSQL 버전(예: 16.x). 콘솔에서 확인 후 기입"
+  type        = string
+}
+
+variable "db_instance_class" {
+  type    = string
+  default = "db.t4g.small"
+}
+
+variable "rds_multi_az" {
+  description = "T-I12(12/22)에서 true로 바꾼다"
+  type        = bool
+  default     = false
+}
+
+# ---- Bedrock ----
+variable "bedrock_resource_arns" {
+  description = "api·LiteLLM이 호출할 Bedrock 리소스. 모델 확정 후 해당 ARN만 남긴다"
+  type        = list(string)
+  default = [
+    "arn:aws:bedrock:*::foundation-model/*",
+    "arn:aws:bedrock:*:*:inference-profile/*",
+  ]
 }

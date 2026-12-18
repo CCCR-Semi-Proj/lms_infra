@@ -38,7 +38,13 @@ terraform init -backend-config=backend.hcl
 terraform plan
 ```
 
-state 버킷(`lms-<조이름>-tfstate`)은 콘솔에서 한 번만 만든다. 버전 관리를 켜고 퍼블릭 접근을 막는다.
+도메인 `sjinfra.kr`은 가비아에 등록돼 있고, Route 53 호스팅 영역은 Terraform(`terraform/dns.tf`)이 만든다. 영역을 만든 뒤 가비아 네임서버를 Route 53 값으로 바꾼다.
+
+state 버킷(`lms-1jo-tfstate`)은 콘솔에서 한 번만 만든다. 버전 관리를 켜고 퍼블릭 접근을 막는다.
+
+## 첫 적용
+
+[docs/day1-runbook.md](docs/day1-runbook.md)를 따른다.
 
 ## 삭제 순서
 
@@ -46,3 +52,4 @@ state 버킷(`lms-<조이름>-tfstate`)은 콘솔에서 한 번만 만든다. �
 2. PVC 삭제 (EBS 볼륨 제거)
 3. `terraform destroy`
 4. state 버킷 삭제
+5. 가비아에서 sjinfra.kr 자동 갱신 끄기
