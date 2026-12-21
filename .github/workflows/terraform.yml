@@ -28,7 +28,7 @@ jobs:
       FULL: >-
         --set web.enabled=true,api.enabled=true,smoke.enabled=true,ingress.enabled=true
         --set web.image.tag=ci0000,api.image.tag=ci0000
-        --set workers.content-worker.enabled=true,mcp.enabled=true,litellm.enabled=true
+        --set workers.content-worker.enabled=true,mcp.enabled=true,litellm.enabled=true,seed.enabled=true
         --set mcp.image.tag=ci0000,litellm.image.tag=ci0000
       LOCAL: >-
         --set web.image.repository=lms/web,api.image.repository=lms/api

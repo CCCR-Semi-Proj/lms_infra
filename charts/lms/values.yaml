@@ -34,6 +34,9 @@ externalSecrets:
   openai:
     remoteKey: lms/openai
     data: {OPENAI_API_KEY: OPENAI_API_KEY}    # {"OPENAI_API_KEY": "..."}
+  demo-seed:                # 데모 계정 비밀번호 JSON 전체({"demo-admin": "...", ...})를 그대로 넣는다
+    remoteKey: lms/demo-seed
+    data: {LMS_DEMO_PASSWORDS: ""}
 
 web:
   enabled: true
@@ -112,6 +115,7 @@ workers:
 # Argo CD PreSync Job. lms_migrator 계정(lms/db-migrator)으로 실행한다.
 migrate:
   enabled: true
+  hook: PreSync
   command: [alembic, -x, schema=lms_mvp, upgrade, head]
   priorityClassName: lms-high
   secrets: [db-migrator]
@@ -119,6 +123,20 @@ migrate:
   activeDeadlineSeconds: 600
   resources:
     requests: {cpu: 100m, memory: 256Mi}
+    limits: {memory: 512Mi}
+
+# Argo CD PostSync Job. 데모 계정·학습 데이터(재실행해도 중복 없음, 기존 비밀번호·진도 유지).
+# 계정 비밀번호는 lms/demo-seed의 JSON 문자열 전체(키: demo-admin, demo-instructor, demo-learner-1~3).
+seed:
+  enabled: false
+  hook: PostSync
+  command: [python, -m, app.backend.seed_demo]
+  priorityClassName: lms-low
+  secrets: [db, demo-seed]
+  backoffLimit: 1
+  activeDeadlineSeconds: 600
+  resources:
+    requests: {cpu: 50m, memory: 256Mi}
     limits: {memory: 512Mi}
 
 mcp:

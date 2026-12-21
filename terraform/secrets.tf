@@ -9,6 +9,7 @@ locals {
     "lms/litellm",
     "lms/slack",
     "lms/auth",
+    "lms/demo-seed", # 데모 계정 비밀번호 JSON(INFRA-05)
   ]
 }
 
