@@ -1,0 +1,54 @@
+{{- range $name, $w := fromYaml (include "lms.workloads" .) }}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ $name }}
+  labels: {{- include "lms.labels" (dict "name" $name "root" $) | nindent 4 }}
+spec:
+  replicas: {{ $w.replicas }}
+  selector:
+    matchLabels: {{- include "lms.selector" (dict "name" $name "root" $) | nindent 6 }}
+  template:
+    metadata:
+      labels: {{- include "lms.labels" (dict "name" $name "root" $) | nindent 8 }}
+    spec:
+      serviceAccountName: {{ $w.serviceAccountName }}
+      priorityClassName: {{ $w.priorityClassName }}
+      terminationGracePeriodSeconds: {{ $.Values.global.terminationGracePeriodSeconds }}
+      {{- if $w.zoneSpread }}
+      topologySpreadConstraints:
+        - maxSkew: 1
+          topologyKey: topology.kubernetes.io/zone
+          whenUnsatisfiable: DoNotSchedule
+          labelSelector:
+            matchLabels: {{- include "lms.selector" (dict "name" $name "root" $) | nindent 14 }}
+          matchLabelKeys: [pod-template-hash]
+      {{- end }}
+      containers:
+        - name: {{ $name }}
+          image: {{ $w.image }}
+          imagePullPolicy: IfNotPresent
+          {{- with $w.command }}
+          command: {{- toYaml . | nindent 12 }}
+          {{- end }}
+          {{- if $w.port }}
+          ports:
+            - name: http
+              containerPort: {{ $w.port }}
+          {{- end }}
+          env: {{- include "lms.env" (dict "name" $name "w" $w "root" $) | trim | nindent 12 }}
+          {{- with $w.secrets }}
+          envFrom:
+            {{- range . }}
+            - secretRef:
+                name: lms-{{ . }}
+            {{- end }}
+          {{- end }}
+          {{- with include "lms.probes" $w | trim }}{{ . | nindent 10 }}{{ end }}
+          lifecycle:
+            preStop:
+              sleep:
+                seconds: {{ $.Values.global.preStopSleepSeconds }}
+          resources: {{- toYaml $w.resources | nindent 12 }}
+{{- end }}

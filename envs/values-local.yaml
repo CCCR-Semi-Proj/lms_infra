@@ -1,6 +1,12 @@
+# 로컬(단일 노드) 차이만. AWS 값은 차트 기본값과 values-aws.yaml을 본다.
 global:
   env: local
   otelEndpoint: ""
 
 api:
   replicas: 1
+  zoneSpread: false   # 로컬 노드에는 zone 레이블이 없어 DoNotSchedule이면 Pending이 된다
+  pdb: null           # 파드 1개에 minAvailable 1이면 노드 drain이 막힌다
+
+ingress:
+  enabled: false

@@ -1,0 +1,38 @@
+{{- if .Values.ingress.enabled }}
+{{- $ws := fromYaml (include "lms.workloads" .) }}
+{{- $root := "" }}
+{{- if hasKey $ws "web" }}{{ $root = "web" }}{{ else if hasKey $ws "smoke" }}{{ $root = "smoke" }}{{ end }}
+{{- if not (or $root (hasKey $ws "api")) }}{{ fail "ingress를 켰지만 연결할 web·smoke·api가 모두 꺼져 있다" }}{{ end }}
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: lms
+  labels: {{- include "lms.labels" (dict "name" "lms" "root" .) | nindent 4 }}
+  {{- with .Values.ingress.annotations }}
+  annotations: {{- toYaml . | nindent 4 }}
+  {{- end }}
+spec:
+  ingressClassName: {{ .Values.ingress.className }}
+  rules:
+    - host: {{ .Values.ingress.host | quote }}
+      http:
+        paths:
+          {{- if hasKey $ws "api" }}
+          - path: /api
+            pathType: Prefix
+            backend:
+              service:
+                name: api
+                port:
+                  number: {{ $ws.api.port }}
+          {{- end }}
+          {{- if $root }}
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: {{ $root }}
+                port:
+                  number: {{ (index $ws $root).port }}
+          {{- end }}
+{{- end }}

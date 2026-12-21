@@ -1,0 +1,21 @@
+{{- range $name, $w := fromYaml (include "lms.workloads" .) }}
+{{- if $w.port }}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ $name }}
+  labels: {{- include "lms.labels" (dict "name" $name "root" $) | nindent 4 }}
+  {{- with ($w.probes | default dict).readinessPath }}
+  annotations:
+    alb.ingress.kubernetes.io/healthcheck-path: {{ . }}
+  {{- end }}
+spec:
+  type: ClusterIP
+  selector: {{- include "lms.selector" (dict "name" $name "root" $) | nindent 4 }}
+  ports:
+    - name: http
+      port: {{ $w.port }}
+      targetPort: http
+{{- end }}
+{{- end }}
