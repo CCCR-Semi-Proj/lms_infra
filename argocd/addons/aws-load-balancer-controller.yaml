@@ -12,13 +12,13 @@ spec:
     targetRevision: "3.8.0"   # 컨트롤러 v3.8.0 = policies/aws-load-balancer-controller.json 태그
     helm:
       valuesObject:
-        clusterName: "<cluster_name>"
+        clusterName: "lms-1jo"
         region: ap-northeast-2
-        vpcId: "<vpc_id>"
+        vpcId: "vpc-0caa14bb177509fd9"
         serviceAccount:
           name: aws-load-balancer-controller
           annotations:
-            eks.amazonaws.com/role-arn: "<irsa_role_arns.alb-controller>"
+            eks.amazonaws.com/role-arn: "arn:aws:iam::871528008257:role/lms-1jo-irsa-alb-controller"
   destination:
     server: https://kubernetes.default.svc
     namespace: kube-system
