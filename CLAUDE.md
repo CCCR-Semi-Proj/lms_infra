@@ -48,14 +48,16 @@ scripts/             db-init.sql, probe.sh
 
 ## 반드시 지킬 것
 
-- 비밀값(비밀번호, 키, 토큰)을 코드·tfvars·state·values·로그에 넣지 않는다. 이 저장소는 공개 저장소다
+- 비밀값(비밀번호, 키, 토큰, 웹훅 URL)을 코드·tfvars·values·로그에 넣지 않는다. 이 저장소는 공개 저장소다
+- AWS 계정 ID와 ARN(IRSA 역할, ACM, ECR 주소)은 비밀값이 아니므로 values·Application에 커밋해도 된다
 - `terraform.tfvars`, `backend.hcl`, `.env`, `*.tfstate`는 커밋하지 않는다
 - 이미지 태그는 Git 커밋 해시만. `latest` 금지
 - terraform-aws-modules(vpc·eks·rds·iam) 사용, 모듈 버전 고정
 - 리소스 이름 `lms-<역할>-<az>`, 모든 리소스에 default_tags(Project, Owner, Env)
 - 삭제를 막는 설정을 켜지 않는다(deletion_protection false, S3·ECR force_destroy true, Secrets Manager 삭제 대기 0)
 - RDS 마스터 비밀번호는 Secrets Manager 자동 관리(manage_master_user_password)
-- 파드에는 resources, readiness(`/readyz`)·liveness(`/healthz`), preStop, priorityClassName(앱 lms-high, 운영 도구 lms-low)
+- 파드에는 resources, preStop, priorityClassName(api·web lms-high, 워커·운영 도구 lms-low)을 넣는다
+- HTTP 서비스에는 readiness·liveness probe를 넣는다. 경로는 values로 받고, 백엔드는 /readyz·/healthz가 생기기 전까지 /health를 쓴다. 워커는 heartbeat가 생기기 전까지 probe 없이 둔다
 
 ## 공통 규격
 
@@ -88,7 +90,7 @@ helm lint charts/lms -f envs/values-aws.yaml
 
 ## 아직 정해지지 않은 값 (임의로 채우지 말 것)
 
-AWS 계정 ID, 월 예산 금액, Bedrock 생성·임베딩 모델 ID와 벡터 차원, EKS·PostgreSQL 버전, EKS API 퍼블릭 접근 허용 IP.
+월 예산 금액, Bedrock 생성 모델 ID, EKS API 퍼블릭 접근 허용 IP(조원 추가 시). 임베딩은 OpenAI text-embedding-3-large·1536차원으로 확정(백엔드 README 기준).
 필요하면 `variables.tf`에 변수로 두고 기본값 없이 남긴다.
 
 ## AI 사용 기록
