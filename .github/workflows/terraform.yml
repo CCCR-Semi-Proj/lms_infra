@@ -4,6 +4,9 @@ on:
   pull_request:
     paths:
       - "terraform/**"
+      - "charts/**"
+      - "envs/**"
+      - ".github/workflows/terraform.yml"
 
 jobs:
   validate:
@@ -17,3 +20,26 @@ jobs:
       - run: terraform fmt -check -recursive
       - run: terraform init -backend=false
       - run: terraform validate
+
+  helm:
+    runs-on: ubuntu-latest
+    env:
+      # 앱 이미지가 아직 없어 values-aws에서는 web·api가 꺼져 있다. 전체 템플릿을 확인하려고 임시 태그로 켠다.
+      FULL: >-
+        --set web.enabled=true,api.enabled=true,smoke.enabled=true,ingress.enabled=true
+        --set web.image.tag=ci0000,api.image.tag=ci0000
+        --set workers.content-worker.enabled=true,mcp.enabled=true,litellm.enabled=true
+        --set mcp.image.tag=ci0000,litellm.image.tag=ci0000
+      LOCAL: >-
+        --set web.image.repository=lms/web,api.image.repository=lms/api
+        --set web.image.tag=ci0000,api.image.tag=ci0000
+    steps:
+      - uses: actions/checkout@v4
+      - uses: azure/setup-helm@v4
+        with:
+          version: v4.3.3
+      - run: helm lint charts/lms -f envs/values-aws.yaml
+      - run: helm lint charts/lms -f envs/values-aws.yaml $FULL
+      - run: helm lint charts/lms -f envs/values-local.yaml $LOCAL
+      - run: helm template lms charts/lms -f envs/values-aws.yaml $FULL > /dev/null
+      - run: helm template lms charts/lms -f envs/values-local.yaml $LOCAL > /dev/null

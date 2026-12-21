@@ -1,0 +1,14 @@
+{{- range $name, $w := fromYaml (include "lms.workloads" .) }}
+{{- with ($w.pdb | default dict).minAvailable }}
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: {{ $name }}
+  labels: {{- include "lms.labels" (dict "name" $name "root" $) | nindent 4 }}
+spec:
+  minAvailable: {{ . }}
+  selector:
+    matchLabels: {{- include "lms.selector" (dict "name" $name "root" $) | nindent 6 }}
+{{- end }}
+{{- end }}

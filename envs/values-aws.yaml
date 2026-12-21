@@ -1,32 +1,47 @@
-# 이미지 태그는 앱 저장소의 release 워크플로가 갱신한다(<서비스>.image.tag).
+# AWS 환경 값. <...>는 terraform output으로 채운다(계정 ID가 들어가니 PR 리뷰 때 확인).
+# 이미지 태그는 앱 저장소의 release 워크플로가 갱신한다(<서비스>.image.tag, 커밋 해시).
 global:
   env: aws
   otelEndpoint: http://otel-collector.monitoring:4317
 
-api:
-  image:
-    repository: <계정>.dkr.ecr.ap-northeast-2.amazonaws.com/lms/api
-    tag: ""
-  replicas: 2
-  port: 8000
+backendEnv:
+  PGHOST: <rds_endpoint>
 
+# 앱 이미지가 아직 ECR에 없어 꺼 둔다. 이미지가 올라오면 enabled: true와 태그를 넣는다.
+# api를 켜면 review-worker·vision-worker·migrate도 함께 켜진다.
 web:
+  enabled: false
   image:
-    repository: <계정>.dkr.ecr.ap-northeast-2.amazonaws.com/lms/web
+    repository: <ecr_repository_urls.web>
     tag: ""
-  replicas: 1
-  port: 80
+
+api:
+  enabled: false
+  image:
+    repository: <ecr_repository_urls.api>
+    tag: ""
+  serviceAccount:
+    annotations:
+      eks.amazonaws.com/role-arn: <irsa_role_arns.api>
 
 mcp:
   image:
-    repository: <계정>.dkr.ecr.ap-northeast-2.amazonaws.com/lms/mcp
+    repository: <ecr_repository_urls.mcp>
     tag: ""
-  replicas: 1
-  port: 8080
 
 litellm:
   image:
-    repository: <계정>.dkr.ecr.ap-northeast-2.amazonaws.com/lms/litellm
+    repository: <ecr_repository_urls.litellm>
     tag: ""
-  replicas: 1
-  port: 4000
+  serviceAccount:
+    annotations:
+      eks.amazonaws.com/role-arn: <irsa_role_arns.litellm>
+
+# 확인용 nginx. ALB·Ingress를 시험할 때만 true로 바꾼다.
+smoke:
+  enabled: false
+
+ingress:
+  enabled: false
+  annotations:
+    alb.ingress.kubernetes.io/certificate-arn: <acm_certificate_arn>

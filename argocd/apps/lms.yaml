@@ -1,0 +1,24 @@
+# 앱 차트(charts/lms) + AWS 값. 최초 1회만 kubectl apply -f로 등록하고 이후 변경은 Git으로만.
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: lms
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/CCCR-Semi-Proj/lms_infra.git
+    targetRevision: main
+    path: charts/lms
+    helm:
+      valueFiles:
+        - ../../envs/values-aws.yaml
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: lms
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true

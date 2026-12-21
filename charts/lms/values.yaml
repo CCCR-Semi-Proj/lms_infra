@@ -1,0 +1,179 @@
+# 차트 기본값. 환경별 차이는 envs/values-*.yaml에서 덮어쓴다.
+# CI가 바꾸는 키는 <서비스>.image.tag 하나뿐이다(커밋 해시만, latest 금지).
+
+global:
+  env: aws
+  otelEndpoint: ""                  # 비우면 OTEL_* 환경 변수를 넣지 않는다
+  secretStore: aws-secrets-manager  # argocd/platform/cluster-secret-store.yaml
+  secretRefreshInterval: 1h
+  terminationGracePeriodSeconds: 45
+  preStopSleepSeconds: 10
+
+# api·워커·migrate 공통 환경 변수(lms_backend .env.example 기준)
+backendEnv:
+  PGHOST: ""
+  PGPORT: "5432"
+  PGDATABASE: lms
+  PGOPTIONS: "-c search_path=lms_mvp,public"
+  LMS_EMBEDDING_MODEL: text-embedding-3-large
+  LMS_EMBEDDING_DIMENSION: "1536"
+
+# Secrets Manager → 쿠버네티스 Secret(lms-<이름>). data: 환경 변수 이름 → JSON 키.
+# JSON 키를 비우면 비밀값 문자열 전체를 그 변수에 넣는다.
+externalSecrets:
+  db:                       # 형식: 인프라 작업 명세서 T-I05 {"username","password","host","port","dbname"}
+    remoteKey: lms/db
+    data: {PGUSER: username, PGPASSWORD: password}
+  db-migrator:
+    remoteKey: lms/db-migrator
+    data: {PGUSER: username, PGPASSWORD: password}
+  auth:
+    remoteKey: lms/auth
+    data: {JWT_SECRET_KEY: ""}    # TODO: lms/auth의 JSON 키 이름 미정. 정해지면 적는다
+  openai:
+    remoteKey: lms/openai
+    data: {OPENAI_API_KEY: ""}    # TODO: lms/openai의 JSON 키 이름 미정. 정해지면 적는다
+
+web:
+  enabled: true
+  image: {repository: "", tag: ""}
+  replicas: 1
+  port: 8080
+  priorityClassName: lms-high
+  probes: {readinessPath: /healthz, livenessPath: /healthz}
+  env: {}
+  secrets: []
+  serviceAccount: {annotations: {}}
+  resources:
+    requests: {cpu: 50m, memory: 64Mi}
+    limits: {memory: 128Mi}
+
+api:
+  enabled: true
+  backend: true
+  image: {repository: "", tag: ""}
+  replicas: 2
+  port: 8000
+  command: [uvicorn, app.main:app, --host, 0.0.0.0, --port, "8000"]
+  priorityClassName: lms-high
+  # 백엔드는 지금 GET /health만 있다. /readyz·/healthz가 생기면 경로만 바꾼다
+  probes: {readinessPath: /health, livenessPath: /health}
+  zoneSpread: true          # topology.kubernetes.io/zone, maxSkew 1, DoNotSchedule
+  pdb: {minAvailable: 1}
+  env: {}
+  secrets: [db, auth, openai]
+  serviceAccount:
+    annotations: {}         # eks.amazonaws.com/role-arn: <irsa_role_arns.api>
+  resources:
+    requests: {cpu: 250m, memory: 512Mi}
+    limits: {memory: 1Gi}
+
+# api 이미지·api 서비스 계정으로 도는 워커. api가 꺼져 있으면 함께 꺼진다.
+# HTTP 포트가 없어 probe가 없다. 프로세스가 죽으면 컨테이너 재시작으로만 복구된다.
+# 백엔드가 상태 확인 수단을 만들면 probes.exec: [명령...]으로 켠다.
+workers:
+  review-worker:
+    enabled: true
+    replicas: 1
+    command: [python, -m, app.backend.hitl.review_worker]
+    priorityClassName: lms-low
+    probes: {}
+    env: {}
+    secrets: [db]
+    resources:
+      requests: {cpu: 50m, memory: 256Mi}
+      limits: {memory: 512Mi}
+  vision-worker:
+    enabled: true
+    replicas: 1
+    command: [python, -m, app.safety.vision.worker]
+    priorityClassName: lms-low
+    probes: {}
+    env: {}
+    secrets: [db]
+    resources:
+      requests: {cpu: 50m, memory: 256Mi}
+      limits: {memory: 512Mi}
+  content-worker:
+    enabled: false
+    replicas: 1
+    command: [python, -m, app.backend.admin.content_worker]
+    priorityClassName: lms-low
+    probes: {}
+    env: {}
+    secrets: [db, openai]   # 임베딩(LiteLLM 라이브러리)이 OPENAI_API_KEY를 읽는다
+    resources:
+      requests: {cpu: 100m, memory: 512Mi}
+      limits: {memory: 1Gi}
+
+# Argo CD PreSync Job. lms_migrator 계정(lms/db-migrator)으로 실행한다.
+migrate:
+  enabled: true
+  command: [alembic, -x, schema=lms_mvp, upgrade, head]
+  priorityClassName: lms-high
+  secrets: [db-migrator]
+  backoffLimit: 1
+  activeDeadlineSeconds: 600
+  resources:
+    requests: {cpu: 100m, memory: 256Mi}
+    limits: {memory: 512Mi}
+
+mcp:
+  enabled: false
+  image: {repository: "", tag: ""}
+  replicas: 1
+  port: 8080
+  priorityClassName: lms-high
+  probes: {readinessPath: /readyz, livenessPath: /healthz}
+  env: {}
+  secrets: []
+  serviceAccount: {annotations: {}}
+  resources:
+    requests: {cpu: 100m, memory: 256Mi}
+    limits: {memory: 512Mi}
+
+litellm:
+  enabled: false
+  image: {repository: "", tag: ""}
+  replicas: 1
+  port: 4000
+  priorityClassName: lms-high
+  probes: {readinessPath: /health/readiness, livenessPath: /health/liveliness}
+  env: {}
+  secrets: []
+  serviceAccount:
+    annotations: {}         # eks.amazonaws.com/role-arn: <irsa_role_arns.litellm>
+  resources:
+    requests: {cpu: 250m, memory: 512Mi}
+    limits: {memory: 1Gi}
+
+# 확인용 nginx(앱 이미지가 없을 때 ALB·Ingress 경로를 시험). 태그는 고정.
+smoke:
+  enabled: false
+  image: {repository: nginxinc/nginx-unprivileged, tag: 1.30.6-alpine}
+  replicas: 1
+  port: 8080
+  priorityClassName: lms-high
+  probes: {readinessPath: /, livenessPath: /}
+  env: {}
+  secrets: []
+  serviceAccount: {annotations: {}}
+  resources:
+    requests: {cpu: 10m, memory: 32Mi}
+    limits: {memory: 64Mi}
+
+# /api → api, / → web(web이 꺼져 있으면 smoke)
+ingress:
+  enabled: false
+  className: alb
+  host: sjinfra.kr
+  annotations:
+    alb.ingress.kubernetes.io/scheme: internet-facing
+    alb.ingress.kubernetes.io/target-type: ip
+    alb.ingress.kubernetes.io/group.name: lms
+    alb.ingress.kubernetes.io/listen-ports: '[{"HTTP":80},{"HTTPS":443}]'
+    alb.ingress.kubernetes.io/ssl-redirect: "443"
+    alb.ingress.kubernetes.io/certificate-arn: ""
+    alb.ingress.kubernetes.io/load-balancer-attributes: idle_timeout.timeout_seconds=120
+    alb.ingress.kubernetes.io/target-group-attributes: deregistration_delay.timeout_seconds=15
+    # 헬스체크 경로는 서비스마다 Service 어노테이션(probes.readinessPath)으로 들어간다

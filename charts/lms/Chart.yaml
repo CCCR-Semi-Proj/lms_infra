@@ -1,0 +1,5 @@
+apiVersion: v2
+name: lms
+description: LMS 앱 차트(web·api·워커·migrate·mcp·litellm)
+type: application
+version: 0.1.0
