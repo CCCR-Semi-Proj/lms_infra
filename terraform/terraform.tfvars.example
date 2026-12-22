@@ -1,0 +1,19 @@
+# terraform.tfvars로 복사해 채운다. terraform.tfvars는 Git에 올리지 않는다.
+# 기본값이 있는 변수(region, azs, 서브넷, node_instance_type 등)는 variables.tf를 본다.
+
+team        = "1jo"
+owner       = ""        # 비용 태그 담당자
+domain_name = "sjinfra.kr"
+
+budget_amount_usd = 0   # 월 예산(USD). 조에서 정한 값
+budget_emails     = []  # 예산 알림 이메일
+
+eks_version      = ""   # EKS 표준 지원 버전 중 최신
+admin_cidrs      = []   # EKS API에 접근할 조원 IP(/32)
+postgres_version = ""   # pgvector 지원 RDS PostgreSQL 버전
+
+rds_multi_az = false    # 12/22에 true
+
+# sjinfra.kr → ALB Alias 레코드. ALB는 Ingress가 만들므로 Ingress가 생긴 뒤 true로 바꿔 apply한다.
+# ALB가 다시 생기면 apply를 한 번 더 실행한다. 삭제할 때는 false로 apply한 뒤 Ingress를 지운다.
+enable_alb_record = false
