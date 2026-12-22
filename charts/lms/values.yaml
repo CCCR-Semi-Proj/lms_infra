@@ -144,15 +144,18 @@ seed:
     requests: {cpu: 50m, memory: 256Mi}
     limits: {memory: 512Mi}
 
+# 학습 이력 MCP(lms_backend Dockerfile.mcp). 클러스터 안에서만 http://mcp.lms:8080/mcp 로 부른다.
+# 서비스 이름을 바꾸면 env.LMS_MCP_ALLOWED_HOSTS에 그 호스트를 넣는다(기본값은 mcp, mcp.lms 계열).
 mcp:
   enabled: false
+  backend: true             # backendEnv(PGHOST 등)를 넣는다
   image: {repository: "", tag: ""}
   replicas: 1
   port: 8080
   priorityClassName: lms-high
   probes: {readinessPath: /readyz, livenessPath: /healthz}
   env: {}
-  secrets: []
+  secrets: [db, auth]       # JWT_SECRET_KEY는 api와 같은 비밀값
   serviceAccount: {annotations: {}}
   resources:
     requests: {cpu: 100m, memory: 256Mi}

@@ -31,6 +31,7 @@ api:
 seed:
   enabled: true
 mcp:
+  enabled: true
   image:
     repository: 871528008257.dkr.ecr.ap-northeast-2.amazonaws.com/lms/mcp
     tag: ""
