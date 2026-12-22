@@ -16,6 +16,15 @@ locals {
     lms_infra    = ["litellm"]
   }
   embedder_function_name = "${local.name}-embedder"
+
+  # GitHub의 immutable subject가 켜져 있으면 sub 클레임에 조직·저장소 ID가 붙는다.
+  # 예: repo:CCCR-Semi-Proj@370211680/lms_frontend@1500394378:ref:refs/heads/main (ID는 비밀값 아님)
+  github_org_id = 370211680
+  github_repo_ids = {
+    lms_frontend = 1500394378
+    lms_backend  = 1500397717
+    lms_infra    = 1501475389
+  }
 }
 
 data "aws_iam_policy_document" "github_trust" {
@@ -35,7 +44,10 @@ data "aws_iam_policy_document" "github_trust" {
     condition {
       test     = "StringEquals"
       variable = "token.actions.githubusercontent.com:sub"
-      values   = ["repo:${var.github_org}/${each.key}:ref:refs/heads/main"]
+      values = [
+        "repo:${var.github_org}@${local.github_org_id}/${each.key}@${local.github_repo_ids[each.key]}:ref:refs/heads/main",
+        "repo:${var.github_org}/${each.key}:ref:refs/heads/main", # immutable subject를 끄면 쓰는 형식
+      ]
     }
   }
 }
