@@ -29,11 +29,14 @@ module "eks" {
 
   eks_managed_node_groups = {
     default = {
-      ami_type       = "AL2023_x86_64_STANDARD"
-      instance_types = [var.node_instance_type]
-      min_size       = 2
-      max_size       = 3
-      desired_size   = 2
+      ami_type = "AL2023_x86_64_STANDARD"
+      # 새 AMI가 나올 때마다 노드가 교체되지 않게 현재 릴리스로 고정한다. 올릴 때는 이 값만 바꾼다.
+      ami_release_version            = "1.37.3-20261216"
+      use_latest_ami_release_version = false
+      instance_types                 = [var.node_instance_type]
+      min_size                       = 2
+      max_size                       = 3
+      desired_size                   = 2
     }
   }
 }
