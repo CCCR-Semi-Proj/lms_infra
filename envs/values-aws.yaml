@@ -12,7 +12,7 @@ web:
   enabled: false
   image:
     repository: 871528008257.dkr.ecr.ap-northeast-2.amazonaws.com/lms/web
-    tag: ""
+    tag: "392d989"
 api:
   enabled: false
   image:
