@@ -31,7 +31,7 @@ spec:
       labels: {{- include "lms.labels" (dict "name" $name "root" $) | nindent 8 }}
     spec:
       restartPolicy: Never
-      serviceAccountName: api
+      # api ServiceAccount는 Sync 단계에 생기므로 PreSync migrate에서 쓸 수 없다. 두 Job 모두 DB만 써서 기본 계정으로 돈다.
       priorityClassName: {{ $j.priorityClassName }}
       containers:
         - name: {{ $name }}
