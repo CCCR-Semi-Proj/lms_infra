@@ -16,7 +16,7 @@
   "panels": [
     {
       "id": 1,
-      "title": "",
+      "title": "안내",
       "type": "text",
       "gridPos": {
         "x": 0,
@@ -26,12 +26,12 @@
       },
       "options": {
         "mode": "markdown",
-        "content": "Tempo 검색 결과. trace_id를 누르면 Explore에서 전체 트레이스를 본다. 백엔드가 OpenTelemetry로 내보내기 시작해야 데이터가 생긴다(TODO: lms_backend OTel 계측)."
+        "content": "Trace ID를 누르면 요청 하나의 전체 흐름을 볼 수 있습니다. 아직 백엔드가 트레이스를 보내지 않아 목록이 비어 있습니다."
       }
     },
     {
       "id": 2,
-      "title": "최근 트레이스(lms-api)",
+      "title": "최근 API 요청",
       "type": "table",
       "datasource": {
         "type": "tempo",
@@ -59,7 +59,7 @@
     },
     {
       "id": 3,
-      "title": "최근 트레이스(전체)",
+      "title": "최근 전체 요청",
       "type": "table",
       "datasource": {
         "type": "tempo",

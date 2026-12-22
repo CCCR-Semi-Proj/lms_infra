@@ -16,7 +16,7 @@
   "panels": [
     {
       "id": 1,
-      "title": "서비스별 Running 파드",
+      "title": "서비스별 실행 중인 파드 수",
       "type": "stat",
       "datasource": {
         "type": "prometheus",
@@ -35,14 +35,25 @@
             "type": "prometheus",
             "uid": "prometheus"
           },
-          "expr": "sum by (label_app_kubernetes_io_name) (kube_pod_labels{namespace=\"lms\"} * on(namespace,pod) group_left() kube_pod_status_phase{namespace=\"lms\",phase=\"Running\"})",
+          "expr": "sum by (label_app_kubernetes_io_name) (kube_pod_labels{namespace=\"lms\",label_app_kubernetes_io_name!~\"|migrate|seed\"} * on(namespace,pod) group_left() kube_pod_status_phase{namespace=\"lms\",phase=\"Running\"})",
           "legendFormat": "{{label_app_kubernetes_io_name}}"
         }
-      ]
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "suffix:개"
+        },
+        "overrides": []
+      },
+      "options": {
+        "textMode": "value_and_name",
+        "colorMode": "value",
+        "graphMode": "none"
+      }
     },
     {
       "id": 2,
-      "title": "AZ별 파드",
+      "title": "가용 영역(AZ)별 실행 중인 파드 수",
       "type": "bargauge",
       "datasource": {
         "type": "prometheus",
@@ -61,14 +72,21 @@
             "type": "prometheus",
             "uid": "prometheus"
           },
-          "expr": "count by (label_topology_kubernetes_io_zone) (kube_pod_info{namespace=\"lms\"} * on(node) group_left(label_topology_kubernetes_io_zone) kube_node_labels)",
+          "expr": "count by (label_topology_kubernetes_io_zone) (kube_pod_info{namespace=\"lms\"} * on(namespace,pod) group_left() (kube_pod_status_phase{namespace=\"lms\",phase=\"Running\"} == 1) * on(node) group_left(label_topology_kubernetes_io_zone) kube_node_labels)",
           "legendFormat": "{{label_topology_kubernetes_io_zone}}"
         }
-      ]
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "min": 0,
+          "unit": "suffix:개"
+        },
+        "overrides": []
+      }
     },
     {
       "id": 3,
-      "title": "재시작(1시간)",
+      "title": "파드 재시작 횟수 (최근 1시간)",
       "type": "timeseries",
       "datasource": {
         "type": "prometheus",
@@ -87,14 +105,38 @@
             "type": "prometheus",
             "uid": "prometheus"
           },
-          "expr": "sum by (pod) (increase(kube_pod_container_status_restarts_total{namespace=\"lms\"}[1h]))",
-          "legendFormat": "{{pod}}"
+          "expr": "label_replace(sum by (pod) (increase(kube_pod_container_status_restarts_total{namespace=\"lms\",pod!~\"(migrate|seed)-.*|psql\"}[1h])), \"name\", \"$1 ($3)\", \"pod\", \"(.+?)(-[a-z0-9]+)?-([a-z0-9]{5})\")",
+          "legendFormat": "{{name}}"
         }
-      ]
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "min": 0,
+          "decimals": 0,
+          "unit": "suffix:회",
+          "custom": {
+            "axisSoftMax": 5
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "table",
+          "placement": "right",
+          "calcs": [
+            "lastNotNull"
+          ]
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      }
     },
     {
       "id": 4,
-      "title": "CPU(코어)",
+      "title": "파드별 CPU 사용량 (코어)",
       "type": "timeseries",
       "datasource": {
         "type": "prometheus",
@@ -113,14 +155,34 @@
             "type": "prometheus",
             "uid": "prometheus"
           },
-          "expr": "sum by (pod) (rate(container_cpu_usage_seconds_total{namespace=\"lms\",container!=\"\"}[5m]))",
-          "legendFormat": "{{pod}}"
+          "expr": "label_replace(sum by (pod) (rate(container_cpu_usage_seconds_total{namespace=\"lms\",container!=\"\"}[5m])), \"name\", \"$1 ($3)\", \"pod\", \"(.+?)(-[a-z0-9]+)?-([a-z0-9]{5})\")",
+          "legendFormat": "{{name}}"
         }
-      ]
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "min": 0,
+          "decimals": 3
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "table",
+          "placement": "right",
+          "calcs": [
+            "lastNotNull"
+          ]
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      }
     },
     {
       "id": 5,
-      "title": "메모리(working set)",
+      "title": "파드별 메모리 사용량",
       "type": "timeseries",
       "datasource": {
         "type": "prometheus",
@@ -139,20 +201,34 @@
             "type": "prometheus",
             "uid": "prometheus"
           },
-          "expr": "sum by (pod) (container_memory_working_set_bytes{namespace=\"lms\",container!=\"\"})",
-          "legendFormat": "{{pod}}"
+          "expr": "label_replace(sum by (pod) (container_memory_working_set_bytes{namespace=\"lms\",container!=\"\"}), \"name\", \"$1 ($3)\", \"pod\", \"(.+?)(-[a-z0-9]+)?-([a-z0-9]{5})\")",
+          "legendFormat": "{{name}}"
         }
       ],
       "fieldConfig": {
         "defaults": {
-          "unit": "bytes"
+          "unit": "bytes",
+          "min": 0
         },
         "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "table",
+          "placement": "right",
+          "calcs": [
+            "lastNotNull"
+          ]
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
       }
     },
     {
       "id": 6,
-      "title": "Pending·Failed 파드",
+      "title": "비정상 파드 (대기·실패)",
       "type": "table",
       "datasource": {
         "type": "prometheus",
@@ -171,12 +247,55 @@
             "type": "prometheus",
             "uid": "prometheus"
           },
-          "expr": "kube_pod_status_phase{namespace=\"lms\",phase=~\"Pending|Failed|Unknown\"} == 1",
+          "expr": "sum by (pod, phase) (kube_pod_status_phase{namespace=\"lms\",phase=~\"Pending|Failed|Unknown\"} == 1)",
           "legendFormat": "",
           "format": "table",
           "instant": true
         }
-      ]
+      ],
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "Time": true,
+              "Value": true
+            },
+            "renameByName": {
+              "pod": "파드",
+              "phase": "상태"
+            }
+          }
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "noValue": "비정상 파드가 없습니다",
+          "mappings": [
+            {
+              "type": "value",
+              "options": {
+                "Pending": {
+                  "text": "대기",
+                  "color": "orange",
+                  "index": 0
+                },
+                "Failed": {
+                  "text": "실패",
+                  "color": "red",
+                  "index": 1
+                },
+                "Unknown": {
+                  "text": "알 수 없음",
+                  "color": "purple",
+                  "index": 2
+                }
+              }
+            }
+          ]
+        },
+        "overrides": []
+      }
     }
   ],
   "templating": {

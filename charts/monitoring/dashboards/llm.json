@@ -16,7 +16,7 @@
   "panels": [
     {
       "id": 1,
-      "title": "모델별 호출 수",
+      "title": "모델별 호출 수 (5분 단위)",
       "type": "timeseries",
       "datasource": {
         "type": "grafana-postgresql-datasource",
@@ -38,13 +38,38 @@
           "rawQuery": true,
           "editorMode": "code",
           "format": "time_series",
-          "rawSql": "SELECT $__timeGroupAlias(created_at, '5m'), model_id AS metric, count(*) AS value FROM lms_mvp.llm_usage WHERE $__timeFilter(created_at) GROUP BY 1, 2 ORDER BY 1"
+          "rawSql": "SELECT $__timeGroupAlias(created_at, '5m'), regexp_replace(regexp_replace(model_id, '^(.*(anthropic|amazon)[.]|[a-z]+/)', ''), '(-[0-9]{8})?-v[0-9]+:[0-9]+$', '') AS metric, count(*) AS value FROM lms_mvp.llm_usage WHERE $__timeFilter(created_at) GROUP BY 1, 2 ORDER BY 1"
         }
-      ]
+      ],
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      },
+      "fieldConfig": {
+        "defaults": {
+          "min": 0,
+          "decimals": 0,
+          "unit": "suffix:회",
+          "custom": {
+            "drawStyle": "bars",
+            "fillOpacity": 60,
+            "stacking": {
+              "mode": "normal"
+            }
+          }
+        },
+        "overrides": []
+      }
     },
     {
       "id": 2,
-      "title": "모델별 p95 지연(ms)",
+      "title": "모델별 응답 시간 p95 (5분 단위)",
       "type": "timeseries",
       "datasource": {
         "type": "grafana-postgresql-datasource",
@@ -66,19 +91,34 @@
           "rawQuery": true,
           "editorMode": "code",
           "format": "time_series",
-          "rawSql": "SELECT $__timeGroupAlias(created_at, '5m'), model_id AS metric, percentile_cont(0.95) WITHIN GROUP (ORDER BY latency_ms) AS value FROM lms_mvp.llm_usage WHERE $__timeFilter(created_at) GROUP BY 1, 2 ORDER BY 1"
+          "rawSql": "SELECT $__timeGroupAlias(created_at, '5m'), regexp_replace(regexp_replace(model_id, '^(.*(anthropic|amazon)[.]|[a-z]+/)', ''), '(-[0-9]{8})?-v[0-9]+:[0-9]+$', '') AS metric, percentile_cont(0.95) WITHIN GROUP (ORDER BY latency_ms) AS value FROM lms_mvp.llm_usage WHERE $__timeFilter(created_at) GROUP BY 1, 2 ORDER BY 1"
         }
       ],
       "fieldConfig": {
         "defaults": {
-          "unit": "ms"
+          "unit": "ms",
+          "min": 0,
+          "custom": {
+            "showPoints": "always",
+            "pointSize": 7
+          }
         },
         "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
       }
     },
     {
       "id": 3,
-      "title": "모델별 비용(USD)",
+      "title": "모델별 비용 (1시간 단위)",
       "type": "timeseries",
       "datasource": {
         "type": "grafana-postgresql-datasource",
@@ -100,19 +140,38 @@
           "rawQuery": true,
           "editorMode": "code",
           "format": "time_series",
-          "rawSql": "SELECT $__timeGroupAlias(created_at, '1h'), model_id AS metric, coalesce(sum(cost_usd), 0) AS value FROM lms_mvp.llm_usage WHERE $__timeFilter(created_at) GROUP BY 1, 2 ORDER BY 1"
+          "rawSql": "SELECT $__timeGroupAlias(created_at, '1h'), regexp_replace(regexp_replace(model_id, '^(.*(anthropic|amazon)[.]|[a-z]+/)', ''), '(-[0-9]{8})?-v[0-9]+:[0-9]+$', '') AS metric, coalesce(sum(cost_usd), 0) AS value FROM lms_mvp.llm_usage WHERE $__timeFilter(created_at) GROUP BY 1, 2 ORDER BY 1"
         }
       ],
       "fieldConfig": {
         "defaults": {
-          "unit": "currencyUSD"
+          "unit": "currencyUSD",
+          "min": 0,
+          "decimals": 4,
+          "custom": {
+            "drawStyle": "bars",
+            "fillOpacity": 60,
+            "stacking": {
+              "mode": "normal"
+            }
+          }
         },
         "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
       }
     },
     {
       "id": 4,
-      "title": "기간 합계",
+      "title": "선택한 기간 합계",
       "type": "stat",
       "datasource": {
         "type": "grafana-postgresql-datasource",
@@ -134,9 +193,41 @@
           "rawQuery": true,
           "editorMode": "code",
           "format": "table",
-          "rawSql": "SELECT count(*) AS \"호출\", coalesce(sum(cost_usd), 0) AS \"비용(USD)\", coalesce(sum(input_tokens), 0) AS \"입력 토큰\", coalesce(sum(output_tokens), 0) AS \"출력 토큰\" FROM lms_mvp.llm_usage WHERE $__timeFilter(created_at)"
+          "rawSql": "SELECT count(*) AS \"호출 수\", coalesce(sum(cost_usd), 0) AS \"비용\", coalesce(sum(input_tokens), 0) AS \"입력 토큰\", coalesce(sum(output_tokens), 0) AS \"출력 토큰\" FROM lms_mvp.llm_usage WHERE $__timeFilter(created_at)"
         }
-      ]
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "locale",
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "green"
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "비용"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "currencyUSD"
+              },
+              {
+                "id": "decimals",
+                "value": 4
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "textMode": "value_and_name",
+        "colorMode": "value",
+        "graphMode": "none"
+      }
     },
     {
       "id": 5,
@@ -162,13 +253,90 @@
           "rawQuery": true,
           "editorMode": "code",
           "format": "table",
-          "rawSql": "SELECT model_id AS \"모델\", feature AS \"기능\", count(*) AS \"호출\", round(avg(latency_ms)) AS \"평균 ms\", percentile_cont(0.95) WITHIN GROUP (ORDER BY latency_ms) AS \"p95 ms\", coalesce(sum(input_tokens), 0) AS \"입력 토큰\", coalesce(sum(output_tokens), 0) AS \"출력 토큰\", coalesce(sum(cost_usd), 0) AS \"비용(USD)\" FROM lms_mvp.llm_usage WHERE $__timeFilter(created_at) GROUP BY 1, 2 ORDER BY 3 DESC"
+          "rawSql": "SELECT regexp_replace(regexp_replace(model_id, '^(.*(anthropic|amazon)[.]|[a-z]+/)', ''), '(-[0-9]{8})?-v[0-9]+:[0-9]+$', '') AS \"모델\", CASE feature WHEN 'tutor' THEN 'AI 튜터' WHEN 'tutor_rewrite' THEN '튜터 질문 재작성' WHEN 'tutor_rerank' THEN '튜터 근거 재정렬' WHEN 'grader' THEN '서술형 채점·재평가' WHEN 'fp_judge' THEN '오탐 판정' WHEN 'quiz_gen' THEN '문항 출제' WHEN 'appeal_review' THEN '이의신청 검토' ELSE feature END AS \"기능\", count(*) AS \"호출 수\", avg(latency_ms) AS \"평균 응답 시간\", percentile_cont(0.95) WITHIN GROUP (ORDER BY latency_ms) AS \"응답 시간 p95\", coalesce(sum(input_tokens), 0) AS \"입력 토큰\", coalesce(sum(output_tokens), 0) AS \"출력 토큰\", coalesce(sum(cost_usd), 0) AS \"비용\" FROM lms_mvp.llm_usage WHERE $__timeFilter(created_at) GROUP BY 1, 2 ORDER BY 3 DESC"
         }
-      ]
+      ],
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "평균 응답 시간"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "ms"
+              },
+              {
+                "id": "decimals",
+                "value": 2
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "응답 시간 p95"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "ms"
+              },
+              {
+                "id": "decimals",
+                "value": 2
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "입력 토큰"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "locale"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "출력 토큰"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "locale"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "비용"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "currencyUSD"
+              },
+              {
+                "id": "decimals",
+                "value": 4
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "id": 6,
-      "title": "",
+      "title": "안내",
       "type": "text",
       "gridPos": {
         "x": 0,
@@ -178,7 +346,7 @@
       },
       "options": {
         "mode": "markdown",
-        "content": "TODO: `llm_usage`에는 호출 성공·실패를 나타내는 컬럼이 없어 오류율은 표시하지 않는다. 백엔드에 컬럼이 생기면 추가한다."
+        "content": "LLM 호출의 성공·실패 기록이 아직 없어 오류율은 표시하지 않습니다."
       }
     }
   ],

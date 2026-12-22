@@ -16,7 +16,7 @@
   "panels": [
     {
       "id": 1,
-      "title": "결과(outcome)별 건수",
+      "title": "검사 결과별 건수 (1시간 단위)",
       "type": "timeseries",
       "datasource": {
         "type": "grafana-postgresql-datasource",
@@ -38,7 +38,7 @@
           "rawQuery": true,
           "editorMode": "code",
           "format": "time_series",
-          "rawSql": "SELECT $__timeGroupAlias(created_at, '1h'), outcome AS metric, count(*) AS value FROM lms_mvp.harness_events WHERE $__timeFilter(created_at) GROUP BY 1, 2 ORDER BY 1"
+          "rawSql": "SELECT $__timeGroupAlias(created_at, '1h'), CASE outcome WHEN 'passed' THEN '통과' WHEN 'masked' THEN '마스킹' WHEN 'blocked' THEN '차단' ELSE outcome END AS metric, count(*) AS value FROM lms_mvp.harness_events WHERE $__timeFilter(created_at) GROUP BY 1, 2 ORDER BY 1"
         }
       ],
       "fieldConfig": {
@@ -47,15 +47,75 @@
             "drawStyle": "bars",
             "stacking": {
               "mode": "normal"
-            }
-          }
+            },
+            "fillOpacity": 60
+          },
+          "min": 0,
+          "decimals": 0,
+          "unit": "suffix:건"
         },
-        "overrides": []
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "통과"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "green"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "마스킹"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "yellow"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "차단"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "red"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
       }
     },
     {
       "id": 2,
-      "title": "기능·규칙·결과별 건수",
+      "title": "기능·규칙별 검사 결과",
       "type": "table",
       "datasource": {
         "type": "grafana-postgresql-datasource",
@@ -77,7 +137,7 @@
           "rawQuery": true,
           "editorMode": "code",
           "format": "table",
-          "rawSql": "SELECT feature AS \"기능\", rule_id AS \"규칙\", rule_version AS \"버전\", outcome AS \"결과\", count(*) AS \"건수\" FROM lms_mvp.harness_events WHERE $__timeFilter(created_at) GROUP BY 1, 2, 3, 4 ORDER BY 5 DESC"
+          "rawSql": "SELECT CASE e.feature WHEN 'tutor' THEN 'AI 튜터' WHEN 'tutor_rewrite' THEN '튜터 질문 재작성' WHEN 'tutor_rerank' THEN '튜터 근거 재정렬' WHEN 'grader' THEN '서술형 채점·재평가' WHEN 'fp_judge' THEN '오탐 판정' WHEN 'quiz_gen' THEN '문항 출제' WHEN 'appeal_review' THEN '이의신청 검토' ELSE e.feature END AS \"기능\", coalesce(v.name, e.rule_id) AS \"규칙\", e.rule_id AS \"규칙 ID\", e.rule_version AS \"버전\", CASE outcome WHEN 'passed' THEN '통과' WHEN 'masked' THEN '마스킹' WHEN 'blocked' THEN '차단' ELSE outcome END AS \"결과\", count(*) AS \"건수\" FROM lms_mvp.harness_events e LEFT JOIN lms_mvp.harness_rule_versions v ON v.rule_id = e.rule_id AND v.version = e.rule_version WHERE $__timeFilter(e.created_at) GROUP BY 1, 2, 3, 4, 5 ORDER BY 6 DESC"
         }
       ]
     }
