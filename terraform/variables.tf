@@ -89,9 +89,9 @@ variable "db_instance_class" {
 }
 
 variable "rds_multi_az" {
-  description = "T-I12(12/22)에서 true로 바꾼다"
+  description = "2a 기본 + 2c 대기(INFRA-12). false면 2a 한 곳만 쓴다"
   type        = bool
-  default     = false
+  default     = true
 }
 
 # ---- Bedrock ----
