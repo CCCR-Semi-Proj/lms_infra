@@ -88,6 +88,15 @@ data "aws_iam_policy_document" "api" {
       "${aws_s3_bucket.this["content-processed"].arn}/*",
     ]
   }
+  # 업로드 API: 버전 관리가 켜졌는지 확인하고, DB 저장에 실패하면 방금 올린 버전을 지운다
+  statement {
+    actions   = ["s3:GetBucketVersioning"]
+    resources = [aws_s3_bucket.this["content-raw"].arn]
+  }
+  statement {
+    actions   = ["s3:DeleteObjectVersion"]
+    resources = ["${aws_s3_bucket.this["content-raw"].arn}/raw/*"]
+  }
   statement {
     actions = ["s3:ListBucket"]
     resources = [
