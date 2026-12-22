@@ -17,7 +17,7 @@ api:
   enabled: false
   image:
     repository: 871528008257.dkr.ecr.ap-northeast-2.amazonaws.com/lms/api
-    tag: ""
+    tag: "49f1ff6"
   serviceAccount:
     annotations:
       eks.amazonaws.com/role-arn: arn:aws:iam::871528008257:role/lms-1jo-irsa-api
