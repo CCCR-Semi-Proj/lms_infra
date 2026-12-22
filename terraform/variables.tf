@@ -103,3 +103,9 @@ variable "bedrock_resource_arns" {
     "arn:aws:bedrock:*:*:inference-profile/*",
   ]
 }
+
+variable "enable_alb_record" {
+  description = "sjinfra.kr → ALB Alias 레코드. ALB는 Ingress(ALB Controller)가 만들므로 Ingress가 생긴 뒤 true로 바꾼다"
+  type        = bool
+  default     = false
+}

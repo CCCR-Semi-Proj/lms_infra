@@ -36,4 +36,26 @@ resource "aws_acm_certificate_validation" "main" {
   validation_record_fqdns = [for r in aws_route53_record.cert_validation : r.fqdn]
 }
 
-# ALB를 가리키는 A(Alias) 레코드는 ALB가 생긴 뒤(T-I08)에 추가한다.
+# T-I08 sjinfra.kr → ALB. ALB는 ALB Controller가 Ingress(group lms)로 만들므로 태그로 찾는다.
+# Ingress가 생긴 뒤 enable_alb_record = true. ALB가 다시 만들어지면 apply를 한 번 더 실행한다.
+data "aws_lb" "ingress" {
+  count = var.enable_alb_record ? 1 : 0
+  tags = {
+    "elbv2.k8s.aws/cluster" = module.eks.cluster_name
+    "ingress.k8s.aws/stack" = "lms" # Ingress group.name
+  }
+}
+
+resource "aws_route53_record" "site" {
+  count           = var.enable_alb_record ? 1 : 0
+  zone_id         = aws_route53_zone.main.zone_id
+  name            = var.domain_name
+  type            = "A"
+  allow_overwrite = true
+
+  alias {
+    name                   = data.aws_lb.ingress[0].dns_name
+    zone_id                = data.aws_lb.ingress[0].zone_id
+    evaluate_target_health = true
+  }
+}

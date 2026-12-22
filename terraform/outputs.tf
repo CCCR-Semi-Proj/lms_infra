@@ -35,6 +35,11 @@ output "route53_name_servers" {
   value       = aws_route53_zone.main.name_servers
 }
 
+output "site_url" {
+  description = "enable_alb_record가 true일 때만 값이 있다"
+  value       = var.enable_alb_record ? "https://${var.domain_name}" : null
+}
+
 output "acm_certificate_arn" {
   value = aws_acm_certificate_validation.main.certificate_arn
 }

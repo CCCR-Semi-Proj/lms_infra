@@ -40,6 +40,8 @@ terraform plan
 
 도메인 `sjinfra.kr`은 가비아에 등록돼 있고, Route 53 호스팅 영역은 Terraform(`terraform/dns.tf`)이 만든다. 영역을 만든 뒤 가비아 네임서버를 Route 53 값으로 바꾼다.
 
+ALB는 Ingress가 만들고(ALB Controller), `sjinfra.kr` A(Alias) 레코드는 `enable_alb_record = true`일 때 Terraform이 관리한다. Ingress가 생긴 뒤 true로 바꿔 apply한다. ALB가 다시 생기면(Ingress 재생성 등) apply를 한 번 더 실행한다.
+
 state 버킷(`lms-1jo-tfstate`)은 콘솔에서 한 번만 만든다. 버전 관리를 켜고 퍼블릭 접근을 막는다.
 
 ## 첫 적용
@@ -48,8 +50,9 @@ state 버킷(`lms-1jo-tfstate`)은 콘솔에서 한 번만 만든다. 버전 관
 
 ## 삭제 순서
 
-1. Argo CD Application과 Ingress 삭제 (ALB 제거)
-2. PVC 삭제 (EBS 볼륨 제거)
-3. `terraform destroy`
-4. state 버킷 삭제
-5. 가비아에서 sjinfra.kr 자동 갱신 끄기
+1. `enable_alb_record = false`로 apply (Alias 레코드 제거. ALB가 없으면 plan이 실패한다)
+2. Argo CD Application과 Ingress 삭제 (ALB 제거)
+3. PVC 삭제 (EBS 볼륨 제거)
+4. `terraform destroy`
+5. state 버킷 삭제
+6. 가비아에서 sjinfra.kr 자동 갱신 끄기
