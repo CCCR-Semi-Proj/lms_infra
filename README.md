@@ -53,3 +53,16 @@ state 버킷(`lms-1jo-tfstate`)은 콘솔에서 한 번만 만든다. 버전 관
 3. `terraform destroy`
 4. state 버킷 삭제
 5. 가비아에서 sjinfra.kr 자동 갱신 끄기
+# AWS 공식 문서 MCP 설정 (A-2)
+
+`charts/lms/files/aws-docs-scope.json`에 SAA-C03 11개 단원의 공식 문서 매핑을 관리한다.
+API를 켜면 차트가 `<릴리스 이름>-aws-docs-scope` ConfigMap을 만들고
+API 컨테이너의 `/etc/lms/aws-docs-scope.json`에 읽기 전용으로 제공한다.
+`LMS_AWS_DOCS_SCOPE_FILE`도 이 경로로 설정한다.
+JSON 변경 시 checksum이 바뀌어 API가 롤링 재시작된다.
+`awsDocs.enabled=false`로 이 마운트를 끌 수 있다.
+
+이 설정은 백엔드 A-2의 JSON 파일 로딩 기능이 포함된 이미지부터 사용한다.
+API 이미지 릴리스 후 `envs/values-aws.yaml`의 태그와 `api.enabled`를 확인하고,
+Helm 변경을 main에 병합하면 Argo CD의 lms Application이 동기화한다.
+인프라 저장소의 JSON이 배포 시 사용하는 매핑이므로 단원별 변경도 이 파일에 반영한다.

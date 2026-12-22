@@ -51,6 +51,9 @@ helm.sh/chart: {{ .root.Chart.Name }}-{{ .root.Chart.Version }}
 {{- $_ := set $env "OTEL_SERVICE_NAME" .name -}}
 {{- end -}}
 {{- if .w.backend }}{{ $env = merge (deepCopy (.w.env | default dict)) .root.Values.backendEnv $env }}{{ else }}{{ $env = merge (deepCopy (.w.env | default dict)) $env }}{{ end -}}
+{{- if and (eq .name "api") .root.Values.awsDocs.enabled -}}
+{{- $_ := set $env "LMS_AWS_DOCS_SCOPE_FILE" "/etc/lms/aws-docs-scope.json" -}}
+{{- end -}}
 {{- range $k, $v := $env }}
 - name: {{ $k }}
   value: {{ $v | toString | quote }}

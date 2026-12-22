@@ -1,0 +1,10 @@
+{{- if and .Values.api.enabled .Values.awsDocs.enabled }}
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ .Release.Name }}-aws-docs-scope
+  labels: {{- include "lms.labels" (dict "name" "aws-docs-scope" "root" .) | nindent 4 }}
+data:
+  aws-docs-scope.json: |
+{{ .Files.Get "files/aws-docs-scope.json" | mustFromJson | toPrettyJson | indent 4 }}
+{{- end }}
