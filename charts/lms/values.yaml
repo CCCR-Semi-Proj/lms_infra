@@ -89,11 +89,11 @@ workers:
     command: [python, -m, app.backend.hitl.review_worker]
     priorityClassName: lms-low
     probes: {}
-    env: {}
-    secrets: [db]
+    env: {}                       # LMS_MCP_URL을 비우면 MCP 서버를 작업자 안에서 띄운다(mcp가 꺼진 로컬용)
+    secrets: [db, auth, openai]   # auth: MCP 토큰 서명(api·mcp와 같은 키), openai: 학습 자료 검색 임베딩
     resources:
-      requests: {cpu: 50m, memory: 256Mi}
-      limits: {memory: 512Mi}
+      requests: {cpu: 50m, memory: 512Mi}
+      limits: {memory: 1Gi}       # 이의신청 LLM 재평가가 litellm을 불러와 430MB 넘게 쓴다
   vision-worker:
     enabled: true
     replicas: 1
