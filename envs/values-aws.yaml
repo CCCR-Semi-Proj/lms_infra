@@ -6,21 +6,23 @@ global:
   otelEndpoint: http://otel-collector.monitoring:4317
 backendEnv:
   PGHOST: lms-1jo.cpw0q0qagk99.ap-northeast-2.rds.amazonaws.com
-# 앱 이미지가 아직 ECR에 없어 꺼 둔다. 이미지가 올라오면 enabled: true와 태그를 넣는다.
 # api를 켜면 review-worker·vision-worker·migrate도 함께 켜진다.
 web:
-  enabled: false
+  enabled: true
   image:
     repository: 871528008257.dkr.ecr.ap-northeast-2.amazonaws.com/lms/web
     tag: "392d989"
 api:
-  enabled: false
+  enabled: true
   image:
     repository: 871528008257.dkr.ecr.ap-northeast-2.amazonaws.com/lms/api
     tag: "49f1ff6"
   serviceAccount:
     annotations:
       eks.amazonaws.com/role-arn: arn:aws:iam::871528008257:role/lms-1jo-irsa-api
+# 데모 계정 시드(PostSync). lms/demo-seed에 비밀번호 JSON을 넣은 뒤 켠다.
+seed:
+  enabled: true
 mcp:
   image:
     repository: 871528008257.dkr.ecr.ap-northeast-2.amazonaws.com/lms/mcp
@@ -32,10 +34,9 @@ litellm:
   serviceAccount:
     annotations:
       eks.amazonaws.com/role-arn: arn:aws:iam::871528008257:role/lms-1jo-irsa-litellm
-# 확인용 nginx. 앱 이미지가 올라오기 전까지 ALB·Ingress 경로를 이걸로 시험한다.
-# web을 켜면 / 는 web으로 가므로 그때 false로 바꾼다.
+# 확인용 nginx. web을 켜서 / 가 web으로 가므로 끈다.
 smoke:
-  enabled: true
+  enabled: false
 ingress:
   enabled: true
   annotations:
