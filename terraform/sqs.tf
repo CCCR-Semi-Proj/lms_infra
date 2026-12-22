@@ -1,4 +1,4 @@
-# T-I09 일부(큐). Lambda 함수는 embedder 이미지가 ECR에 올라간 뒤 lambda.tf로 추가한다.
+# T-I09 일부(큐). 메시지는 lambda.tf의 embedder 함수가 처리한다.
 locals {
   embedder_timeout_seconds = 120
 }
