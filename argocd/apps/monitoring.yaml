@@ -1,0 +1,22 @@
+# 모니터링 차트(charts/monitoring). 최초 1회만 kubectl apply -f로 등록하고 이후 변경은 Git으로만.
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: monitoring
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/CCCR-Semi-Proj/lms_infra.git
+    targetRevision: main
+    path: charts/monitoring
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: monitoring
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
+      - ServerSideApply=true   # Prometheus Operator CRD가 커서 client-side apply가 실패한다

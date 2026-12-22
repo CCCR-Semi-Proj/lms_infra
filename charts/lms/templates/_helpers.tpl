@@ -50,10 +50,28 @@ helm.sh/chart: {{ .root.Chart.Name }}-{{ .root.Chart.Version }}
 {{- $_ := set $env "OTEL_EXPORTER_OTLP_ENDPOINT" .root.Values.global.otelEndpoint -}}
 {{- $_ := set $env "OTEL_SERVICE_NAME" .name -}}
 {{- end -}}
+{{- if eq .name "api" }}{{ $env = merge (include "lms.systemStatusEnv" .root | fromYaml) $env }}{{ end -}}
 {{- if .w.backend }}{{ $env = merge (deepCopy (.w.env | default dict)) .root.Values.backendEnv $env }}{{ else }}{{ $env = merge (deepCopy (.w.env | default dict)) $env }}{{ end -}}
 {{- range $k, $v := $env }}
 - name: {{ $k }}
   value: {{ $v | toString | quote }}
+{{- end }}
+{{- end -}}
+
+{{/*
+관리자 "시스템 상태" 화면용 api 환경 변수(app/backend/admin/system_status.py).
+파드 선택자는 차트가 모든 파드에 붙이는 instance 라벨로 고르고, 훅 Job(migrate·seed) 파드는 뺀다.
+서비스 이름은 app.kubernetes.io/name 라벨(web·api·review-worker…)로 나뉜다.
+*/}}
+{{- define "lms.systemStatusEnv" -}}
+{{- if .Values.api.rbac.enabled }}
+LMS_KUBERNETES_POD_SELECTOR: {{ printf "app.kubernetes.io/instance=%s,app.kubernetes.io/name notin (migrate,seed)" .Release.Name | quote }}
+{{- end }}
+LMS_IMAGE_TAG: {{ .Values.api.image.tag | toString | quote }}
+LMS_GIT_COMMIT: {{ .Values.api.image.tag | toString | quote }}
+LMS_DEPLOYMENT_VERSION: {{ .Values.deploymentVersion | default .Chart.AppVersion | quote }}
+{{- with .Values.api.deployedAt }}
+LMS_DEPLOYED_AT: {{ . | toString | quote }}
 {{- end }}
 {{- end -}}
 

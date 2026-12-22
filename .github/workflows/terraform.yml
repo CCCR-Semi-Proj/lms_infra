@@ -43,3 +43,6 @@ jobs:
       - run: helm lint charts/lms -f envs/values-local.yaml $LOCAL
       - run: helm template lms charts/lms -f envs/values-aws.yaml $FULL > /dev/null
       - run: helm template lms charts/lms -f envs/values-local.yaml $LOCAL > /dev/null
+      # 모니터링 차트. 의존 차트(charts/monitoring/charts/*.tgz)는 저장소에 넣어 두어 외부 다운로드가 없다.
+      - run: helm lint charts/monitoring
+      - run: helm template monitoring charts/monitoring --set apiServiceMonitor.enabled=true --api-versions monitoring.coreos.com/v1 > /dev/null
