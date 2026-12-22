@@ -1,12 +1,11 @@
 # AWS 환경 값. 주소·ARN은 terraform output에서 옮겨 적었다(계정 ID·ARN은 비밀값이 아니다).
-# 이미지 태그는 앱 저장소의 release 워크플로가 갱신한다(<서비스>.image.tag, 커밋 해시).
+# 이미지 태그는 앱 저장소의 release 워크플로가 yq로 갱신한다(<서비스>.image.tag, 커밋 해시).
+# yq는 빈 줄을 지우므로 이 파일에는 빈 줄을 두지 않는다.
 global:
   env: aws
   otelEndpoint: http://otel-collector.monitoring:4317
-
 backendEnv:
   PGHOST: lms-1jo.cpw0q0qagk99.ap-northeast-2.rds.amazonaws.com
-
 # 앱 이미지가 아직 ECR에 없어 꺼 둔다. 이미지가 올라오면 enabled: true와 태그를 넣는다.
 # api를 켜면 review-worker·vision-worker·migrate도 함께 켜진다.
 web:
@@ -14,7 +13,6 @@ web:
   image:
     repository: 871528008257.dkr.ecr.ap-northeast-2.amazonaws.com/lms/web
     tag: ""
-
 api:
   enabled: false
   image:
@@ -23,12 +21,10 @@ api:
   serviceAccount:
     annotations:
       eks.amazonaws.com/role-arn: arn:aws:iam::871528008257:role/lms-1jo-irsa-api
-
 mcp:
   image:
     repository: 871528008257.dkr.ecr.ap-northeast-2.amazonaws.com/lms/mcp
     tag: ""
-
 litellm:
   image:
     repository: 871528008257.dkr.ecr.ap-northeast-2.amazonaws.com/lms/litellm
@@ -36,12 +32,10 @@ litellm:
   serviceAccount:
     annotations:
       eks.amazonaws.com/role-arn: arn:aws:iam::871528008257:role/lms-1jo-irsa-litellm
-
 # 확인용 nginx. 앱 이미지가 올라오기 전까지 ALB·Ingress 경로를 이걸로 시험한다.
 # web을 켜면 / 는 web으로 가므로 그때 false로 바꾼다.
 smoke:
   enabled: true
-
 ingress:
   enabled: true
   annotations:

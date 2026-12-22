@@ -1,0 +1,50 @@
+{{- /*
+api 이미지로 도는 Argo CD 훅 Job. api가 꺼져 있으면 만들지 않는다.
+- migrate(PreSync): 앱보다 먼저 Alembic 마이그레이션. 이 단계에는 일반 리소스가 아직 없으므로
+  쓰는 비밀값도 PreSync 훅(ExternalSecret)으로 먼저 만든다.
+- seed(PostSync): 앱 동기화가 끝난 뒤 데모 계정·데이터. 비밀값은 externalsecret.yaml이 만든다.
+*/}}
+{{- if .Values.api.enabled }}
+{{- range $name := list "migrate" "seed" }}
+{{- $j := index $.Values $name }}
+{{- if $j.enabled }}
+{{- if eq $j.hook "PreSync" }}
+{{- range $j.secrets }}
+---
+{{ include "lms.externalSecret" (dict "name" . "root" $ "hook" true) }}
+{{- end }}
+{{- end }}
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: {{ $name }}
+  labels: {{- include "lms.labels" (dict "name" $name "root" $) | nindent 4 }}
+  annotations:
+    argocd.argoproj.io/hook: {{ $j.hook }}
+    argocd.argoproj.io/hook-delete-policy: BeforeHookCreation
+spec:
+  backoffLimit: {{ $j.backoffLimit }}
+  activeDeadlineSeconds: {{ $j.activeDeadlineSeconds }}
+  template:
+    metadata:
+      labels: {{- include "lms.labels" (dict "name" $name "root" $) | nindent 8 }}
+    spec:
+      restartPolicy: Never
+      serviceAccountName: api
+      priorityClassName: {{ $j.priorityClassName }}
+      containers:
+        - name: {{ $name }}
+          image: {{ include "lms.image" (dict "name" "api" "image" $.Values.api.image) }}
+          imagePullPolicy: IfNotPresent
+          command: {{- toYaml $j.command | nindent 12 }}
+          env: {{- include "lms.env" (dict "name" $name "w" (merge (dict "backend" true) $j) "root" $) | trim | nindent 12 }}
+          envFrom:
+            {{- range $j.secrets }}
+            - secretRef:
+                name: lms-{{ . }}
+            {{- end }}
+          resources: {{- toYaml $j.resources | nindent 12 }}
+{{- end }}
+{{- end }}
+{{- end }}
