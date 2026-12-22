@@ -8,9 +8,9 @@ externalSecrets:
   grafanaAdmin: {remoteKey: lms/grafana-admin, target: grafana-admin}
   grafanaDb: {remoteKey: lms/db-grafana, target: grafana-db}
 
-# api /metrics용 ServiceMonitor. 백엔드에 /metrics가 아직 없어 꺼 둔다(prometheus_client 등 추가 후 켠다).
+# api /metrics(lms_backend prometheus-client) 수집. /metrics가 들어간 api 이미지가 배포된 뒤에 켜져야 TargetDown이 없다.
 apiServiceMonitor:
-  enabled: false
+  enabled: true
   namespace: lms
   path: /metrics
 
