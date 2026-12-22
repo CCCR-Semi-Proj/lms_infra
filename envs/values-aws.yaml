@@ -28,6 +28,10 @@ api:
   serviceAccount:
     annotations:
       eks.amazonaws.com/role-arn: arn:aws:iam::871528008257:role/lms-1jo-irsa-api
+workers:
+  review-worker:
+    env:
+      LMS_MCP_URL: http://mcp.lms:8080/mcp
 # 데모 계정 시드(PostSync). lms/demo-seed에 비밀번호 JSON을 넣은 뒤 켠다.
 seed:
   enabled: true
