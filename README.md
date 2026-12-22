@@ -24,7 +24,7 @@ lms_infra/
 
 ## 작업 규칙
 
-- main에 직접 push하지 않는다. 작업 번호로 브랜치를 만들고(`feat/T-I02-vpc`) PR로 합친다.
+- main 변경은 PR로 합친다. 작업 번호로 브랜치를 만든다(`feat/T-I02-vpc`). 앱 저장소 release 워크플로의 이미지 태그 커밋(`envs/values-aws.yaml`의 `<서비스>.image.tag`)만 예외로 main에 바로 push된다.
 - Terraform 변경 PR에는 `terraform plan` 결과를 붙인다. apply는 리뷰 후 인프라 담당이 실행한다.
 - 비밀값은 저장소에 넣지 않는다. AWS는 Secrets Manager, 로컬은 `.env`(Git 제외)를 쓴다.
 
