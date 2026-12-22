@@ -1,0 +1,18 @@
+{{- /* api /metrics 수집. 백엔드가 /metrics를 열면 apiServiceMonitor.enabled를 켠다. */}}
+{{- if .Values.apiServiceMonitor.enabled }}
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: lms-api
+spec:
+  namespaceSelector:
+    matchNames: [{{ .Values.apiServiceMonitor.namespace }}]
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: api
+      app.kubernetes.io/instance: lms
+  endpoints:
+    - port: http
+      path: {{ .Values.apiServiceMonitor.path }}
+      interval: 30s
+{{- end }}

@@ -1,0 +1,12 @@
+dependencies:
+- name: kube-prometheus-stack
+  repository: https://prometheus-community.github.io/helm-charts
+  version: 96.9.1
+- name: tempo
+  repository: https://grafana.github.io/helm-charts
+  version: 1.24.4
+- name: opentelemetry-collector
+  repository: https://open-telemetry.github.io/opentelemetry-helm-charts
+  version: 0.185.0
+digest: sha256:f1b943cffba6a9c765bcd7193cbbd32657bc5a3279261775a7c7c54415aacb77
+generated: "2026-12-22T12:14:21.5041387+09:00"

@@ -3,3 +3,4 @@ name: lms
 description: LMS 앱 차트(web·api·워커·migrate·mcp·litellm)
 type: application
 version: 0.1.0
+appVersion: "0.1.0"  # LMS_DEPLOYMENT_VERSION 기본값(values deploymentVersion으로 덮어쓴다)

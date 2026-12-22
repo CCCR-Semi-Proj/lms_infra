@@ -1,0 +1,56 @@
+{{- /*
+관리자 "시스템 상태" 화면(app/backend/admin/system_status.py)이 api 서비스 계정 토큰으로 읽는 범위.
+lms 네임스페이스의 파드·디플로이먼트, 그리고 AZ를 알기 위한 노드. 모두 읽기만 한다.
+*/}}
+{{- if and .Values.api.enabled .Values.api.rbac.enabled }}
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: api-system-status
+  labels: {{- include "lms.labels" (dict "name" "api" "root" .) | nindent 4 }}
+rules:
+  - apiGroups: [""]
+    resources: [pods]
+    verbs: [get, list]
+  - apiGroups: [apps]
+    resources: [deployments]
+    verbs: [get, list]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: api-system-status
+  labels: {{- include "lms.labels" (dict "name" "api" "root" .) | nindent 4 }}
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: api-system-status
+subjects:
+  - kind: ServiceAccount
+    name: api
+    namespace: {{ .Release.Namespace }}
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: {{ .Release.Name }}-api-node-reader
+  labels: {{- include "lms.labels" (dict "name" "api" "root" .) | nindent 4 }}
+rules:
+  - apiGroups: [""]
+    resources: [nodes]
+    verbs: [get, list]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: {{ .Release.Name }}-api-node-reader
+  labels: {{- include "lms.labels" (dict "name" "api" "root" .) | nindent 4 }}
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: {{ .Release.Name }}-api-node-reader
+subjects:
+  - kind: ServiceAccount
+    name: api
+    namespace: {{ .Release.Namespace }}
+{{- end }}

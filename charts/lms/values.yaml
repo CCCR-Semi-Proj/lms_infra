@@ -38,6 +38,9 @@ externalSecrets:
     remoteKey: lms/demo-seed
     data: {LMS_DEMO_PASSWORDS: ""}
 
+# 관리자 화면에 보일 배포 버전(LMS_DEPLOYMENT_VERSION). 비우면 Chart.yaml appVersion.
+deploymentVersion: ""
+
 web:
   enabled: true
   image: {repository: "", tag: ""}
@@ -56,6 +59,8 @@ api:
   enabled: true
   backend: true
   image: {repository: "", tag: ""}
+  deployedAt: ""            # release 워크플로가 태그와 함께 갱신(UTC). 비우면 LMS_DEPLOYED_AT을 넣지 않는다
+  rbac: {enabled: true}     # 시스템 상태 화면용 읽기 권한(templates/rbac.yaml)과 LMS_KUBERNETES_POD_SELECTOR
   replicas: 2
   port: 8000
   command: [uvicorn, app.main:app, --host, 0.0.0.0, --port, "8000"]
