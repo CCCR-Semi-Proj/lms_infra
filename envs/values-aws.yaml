@@ -16,7 +16,7 @@ api:
   enabled: true
   image:
     repository: 871528008257.dkr.ecr.ap-northeast-2.amazonaws.com/lms/api
-    tag: "21f2b79"
+    tag: "69f2bba"
   deployedAt: ""
   # 관리자 "시스템 상태" 화면의 Grafana 링크와 트레이스 링크({trace_id}는 백엔드가 채운다)
   env:
