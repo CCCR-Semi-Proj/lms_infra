@@ -47,9 +47,11 @@ deploymentVersion: ""
 web:
   enabled: true
   image: {repository: "", tag: ""}
-  replicas: 1
+  replicas: 2               # 멈추면 화면이 바로 끊기므로 api처럼 AZ마다 1개씩 둔다
   port: 8080
   priorityClassName: lms-high
+  zoneSpread: true
+  pdb: {minAvailable: 1}
   probes: {readinessPath: /healthz, livenessPath: /healthz}
   env: {}
   secrets: []
