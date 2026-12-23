@@ -3,7 +3,7 @@
     python scripts/probe.py pod-delete --login --tutor
 
 web과 api를 1초마다, 튜터 고정 질문을 5초마다 호출해 docs/failure-test/<이름>-<시각>.csv에 남긴다.
-Enter를 누르면 그 시각을 mark로 남기고(파드를 지운 순간 등), Ctrl+C로 끝내면 요약을 출력한다.
+Enter를 누르면 그 시각을 mark로 남기고(파드를 지운 순간 등), Ctrl+C로 끝내면 요약을 출력하고 .txt로 저장한다.
 --login은 데모 수강생 계정을 물어본다. 비밀번호와 토큰은 저장하지 않는다.
 """
 import argparse
@@ -135,7 +135,10 @@ def main():
     pool.shutdown(wait=True)
     with lock:
         file.close()
-    print("\n" + "\n".join(summarize(rows)))
+    lines = [f"{args.name} {rows[0]['time'][:19]} ~ {rows[-1]['time'][:19]}"] if rows else []
+    lines += summarize(rows) + [f"mark: {r['time'][11:19]}" for r in rows if r["target"] == "mark"]
+    path.with_suffix(".txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    print("\n" + "\n".join(lines))
 
 
 if __name__ == "__main__":
