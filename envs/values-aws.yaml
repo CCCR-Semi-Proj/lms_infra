@@ -16,8 +16,8 @@ api:
   enabled: true
   image:
     repository: 871528008257.dkr.ecr.ap-northeast-2.amazonaws.com/lms/api
-    tag: "a422326"
-  deployedAt: "2026-12-23T00:51:21Z"
+    tag: "2d8d3ed"
+  deployedAt: "2026-12-23T01:48:18Z"
   # 관리자 "시스템 상태" 화면의 Grafana 링크와 트레이스 링크({trace_id}는 백엔드가 채운다)
   env:
     LMS_CONTENT_BUCKET: lms-1jo-content-raw
@@ -39,7 +39,7 @@ mcp:
   enabled: true
   image:
     repository: 871528008257.dkr.ecr.ap-northeast-2.amazonaws.com/lms/mcp
-    tag: "a422326"
+    tag: "2d8d3ed"
 litellm:
   image:
     repository: 871528008257.dkr.ecr.ap-northeast-2.amazonaws.com/lms/litellm
