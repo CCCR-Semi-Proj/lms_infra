@@ -16,7 +16,7 @@
 ## 준비
 
 1. 팀원에게 시간을 알린다. 테스트 중에는 main 머지(배포)와 DB 작업을 멈춘다. 배포가 겹치면 원인을 나눌 수 없다.
-2. 배치를 확인하고 캡처한다. api가 2a와 2c에 하나씩 있어야 한다.
+2. 배치를 확인하고 캡처한다. web, api, litellm이 각각 2a와 2c에 하나씩 있어야 한다.
 
    ```powershell
    kubectl get nodes -L topology.kubernetes.io/zone
@@ -98,7 +98,7 @@ web을 바로 앞 버전으로 배포한 것을 "잘못된 배포"로 보고 되
    ```
 
 3. GitHub의 PR 화면에서 **Revert**를 눌러 만든 PR을 머지하고, 바로 측정 창에서 Enter를 누른다.
-4. 아래 이미지가 원래 태그로 바뀌고 파드가 `1/1`이 되면 다시 Enter를 누른다. 두 mark의 간격이 롤백 소요 시간이다.
+4. 아래에서 web 파드 2개의 이미지가 모두 원래 태그이고 READY가 `true`이면 다시 Enter를 누른다. 두 mark의 간격이 롤백 소요 시간이다.
 
    ```powershell
    kubectl get pods -n lms -l app.kubernetes.io/name=web -o custom-columns=NAME:.metadata.name,IMAGE:.spec.containers[0].image,READY:.status.containerStatuses[0].ready -w
@@ -108,14 +108,15 @@ Argo CD는 약 3분마다 Git을 확인한다. 화면에서 Refresh를 누르면
 
 ## 4. 노드 1대 중지
 
-**2a 노드**를 멈춘다. Prometheus와 Tempo의 볼륨이 2c에 있어 2c를 멈추면 관측이 함께 끊긴다. 시작 전에 web이 2c에 있는지 확인한다. 2a에 있으면 다시 뜰 때까지 화면도 끊긴다.
+**2a 노드**를 멈춘다. Prometheus와 Tempo의 볼륨이 2c에 있어 2c를 멈추면 관측이 함께 끊긴다. 시작 전에 web, api, litellm이 2c에도 하나씩 있는지 확인한다. 2c에 없는 앱은 다시 뜰 때까지 끊긴다.
 
 멈추는 동안의 예상 영향:
 
 | 2a에 있는 것 | 영향 |
 | --- | --- |
-| api 1개 | ALB가 비정상으로 볼 때까지(약 30초) 요청 일부 실패 |
-| MCP, review-worker, vision-worker | 다른 노드에 다시 뜰 때까지 중단 |
+| web, api 1개씩 | ALB가 비정상으로 볼 때까지(약 30초) 요청 일부 실패. 화면은 2c의 web이 계속 연다 |
+| LiteLLM 1개 | 노드가 `NotReady`가 될 때까지 튜터 답변 일부가 늦거나 실패할 수 있다 |
+| 1개뿐인 MCP와 워커 중 2a에 있는 것 | 다른 노드에 다시 뜰 때까지 중단 |
 | Alertmanager, n8n | Slack 알람이 늦거나, 그사이 복구되면 오지 않을 수 있다 |
 | 팀원 DB 터널 | 2a 노드를 거치면 끊긴다 |
 
@@ -141,7 +142,7 @@ Argo CD는 약 3분마다 Git을 확인한다. 화면에서 Refresh를 누르면
    ```
 
 4. 새 노드가 `Ready`이고 모든 파드가 `Running`이면 측정을 끝낸다.
-5. api 두 개가 모두 2c에 있으면 하나를 지워 2a로 보낸다. 파드는 저절로 옮겨 가지 않는다.
+5. web, api, litellm 중 두 개가 모두 2c에 있는 앱은 하나를 지워 2a로 보낸다. 파드는 저절로 옮겨 가지 않는다.
 6. `terraform plan`이 No changes인지 확인하고, 팀원에게 새 인스턴스 ID를 알린다.
 
 ## 5. RDS 강제 장애조치
