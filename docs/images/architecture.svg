@@ -85,7 +85,7 @@
 <text x="415.0" y="254" class="s">1개 (2a)</text>
 <rect x="560" y="210" width="500" height="62" rx="6" fill="#fff" stroke="#1d6fd8" stroke-width="1.6"/>
 <text x="810.0" y="238" class="t">ALB (HTTPS 443, 80은 리다이렉트)</text>
-<text x="810.0" y="254" class="s">/api → api   /grafana → Grafana   그 외 → web</text>
+<text x="810.0" y="254" class="s">/api → api · /grafana → Grafana · 그 외 → web</text>
 <rect x="1120" y="164" width="180" height="24" rx="6" fill="#fff" stroke="#8a3ffc" stroke-width="1.6"/>
 <text x="1210.0" y="181" class="t">인터넷 게이트웨이</text>
 <rect x="330" y="395" width="150" height="60" rx="6" fill="#fff" stroke="#1d6fd8" stroke-width="1.6"/>
@@ -112,7 +112,10 @@
 <text x="835.0" y="578" class="t">vision-worker</text>
 <text x="835.0" y="594" class="s">시험 자리 상태</text>
 <text x="835.0" y="610" class="s">갱신</text>
-<text x="1020" y="584" class="s">비밀값: External Secrets가</text><text x="1020" y="600" class="s">만든 Secret만 사용</text>
+<rect x="960" y="552" width="138" height="74" rx="6" fill="#fff" stroke="#8a3ffc" stroke-width="1.6"/>
+<text x="1029.0" y="578" class="t">LiteLLM</text>
+<text x="1029.0" y="594" class="s">모델 호출 통로</text>
+<text x="1029.0" y="610" class="s">2개 (2a, 2c) · PDB</text>
 <rect x="330" y="690" width="150" height="52" rx="6" fill="#fff" stroke="#007d79" stroke-width="1.6"/>
 <text x="405.0" y="713" class="t">OTel Collector</text>
 <text x="405.0" y="729" class="s">트레이스 수신</text>
@@ -198,10 +201,10 @@
 <text x="1520.0" y="1009" class="t">SNS</text>
 <rect x="1350" y="1116" width="340" height="52" rx="6" fill="#fff" stroke="#c0263c" stroke-width="1.6"/>
 <text x="1520.0" y="1139" class="t">Secrets Manager</text>
-<text x="1520.0" y="1155" class="s">DB · OpenAI · JWT · Slack 등</text>
+<text x="1520.0" y="1155" class="s">DB · OpenAI · LiteLLM · JWT · Slack 등</text>
 <rect x="1350" y="1236" width="340" height="60" rx="6" fill="#fff" stroke="#d9730d" stroke-width="1.6"/>
 <text x="1520.0" y="1263" class="t">ECR</text>
-<text x="1520.0" y="1279" class="s">web · api · mcp · embedder / 태그 = 커밋 해시</text>
+<text x="1520.0" y="1279" class="s">web · api · mcp · litellm · embedder / 태그 = 커밋 해시</text>
 <line x1="280" y1="1376" x2="314" y2="1376" stroke="#1d6fd8" stroke-width="4"/><text x="322" y="1381" class="l">사용자 요청</text>
 <line x1="438" y1="1376" x2="472" y2="1376" stroke="#444c56" stroke-width="4"/><text x="480" y="1381" class="l">DB</text>
 <line x1="544" y1="1376" x2="578" y2="1376" stroke="#8a3ffc" stroke-width="4"/><text x="586" y="1381" class="l">외부 AI·문서(NAT 경유)</text>
@@ -224,6 +227,10 @@
 <circle cx="1113" cy="500" r="11" fill="#1d6fd8"/><text x="1113" y="504.5" class="n">4</text>
 <path d="M655 552 L655 522 L1050 522 L1050 455" fill="none" stroke="#1d6fd8" stroke-width="2"  marker-end="url(#user)"/>
 <circle cx="985" cy="522" r="11" fill="#1d6fd8"/><text x="985" y="526.5" class="n">5</text>
+<path d="M690 455 L690 505 L945 505" fill="none" stroke="#8a3ffc" stroke-width="2"  />
+<path d="M930 440 L945 440 L945 575 L960 575" fill="none" stroke="#8a3ffc" stroke-width="2"  marker-end="url(#ext)"/>
+<circle cx="945" cy="545" r="11" fill="#8a3ffc"/><text x="945" y="549.5" class="n">25</text>
+<path d="M680 626 L680 634 L1030 634 L1030 626" fill="none" stroke="#8a3ffc" stroke-width="2"  marker-end="url(#ext)"/>
 <path d="M605 455 L605 484 L718 484" fill="none" stroke="#444c56" stroke-width="2"  />
 <path d="M790 455 L790 484 L718 484" fill="none" stroke="#444c56" stroke-width="2"  />
 <path d="M1000 455 L1000 484 L790 484" fill="none" stroke="#444c56" stroke-width="2"  />

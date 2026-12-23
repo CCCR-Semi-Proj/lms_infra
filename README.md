@@ -33,6 +33,7 @@
 | 21 | 앱 로그: Fluent Bit → CloudWatch Logs(7일), S3(30일) |
 | 22, 23 | AWS 알람(ALB 5xx, RDS CPU)은 SNS를 거쳐, 예산 알림은 바로 이메일로 간다 |
 | 24 | 팀원은 SSM 터널로만 DB에 접속한다 |
+| 25 | api와 review-worker의 채팅 모델 호출은 LiteLLM 프록시로 모인다. 프록시가 Bedrock을 부르고, 토큰과 비용은 백엔드가 RDS에 기록한다. 임베딩은 거치지 않는다 |
 
 모의시험 자리 확인은 응시자 브라우저에서 추론한다. 영상은 서버로 오지 않고 상태만 온다.
 
@@ -86,6 +87,7 @@ sequenceDiagram
   participant A as ALB
   participant P as api
   participant D as RDS
+  participant G as LiteLLM
   participant X as Bedrock · OpenAI · AWS 문서
   participant W as review-worker
   participant M as mcp
@@ -95,7 +97,9 @@ sequenceDiagram
   P->>P: 입력 검사(하네스)
   P->>X: 질문 임베딩(OpenAI)
   P->>D: 완료한 단원의 자료 검색(pgvector)
-  P->>X: 답변 생성(Bedrock), 필요하면 AWS 문서 검색
+  P->>X: 필요하면 AWS 문서 검색
+  P->>G: 답변 생성
+  G->>X: Bedrock 호출
   P->>P: 출력 검사(하네스)
   P->>D: 대화, 토큰, 비용 저장
   P-->>U: 답변과 근거
@@ -103,7 +107,8 @@ sequenceDiagram
   P->>D: 작업 등록
   W->>D: 작업 가져오기
   W->>M: 학습 이력 조회
-  W->>X: 재평가(Bedrock)
+  W->>G: 재평가
+  G->>X: Bedrock 호출
   W->>D: 체크포인트 저장 후 강사 결정 대기
   T->>P: 승인 또는 거절
   P->>D: 결정 저장
@@ -154,7 +159,8 @@ AWS 키를 파드나 저장소에 두지 않는다. 파드는 서비스 계정�
 
 | 주체 | 할 수 있는 것 |
 | --- | --- |
-| api | 지정한 Bedrock 모델 호출, 콘텐츠 버킷 읽기·쓰기, 임베딩 대기열에 작업 넣기 |
+| LiteLLM | Bedrock 모델 호출 |
+| api | 콘텐츠 버킷 읽기·쓰기, 임베딩 대기열에 작업 넣기, Bedrock 모델 호출(프록시를 끄고 직접 호출로 되돌릴 때 사용) |
 | External Secrets | `lms/*` 비밀값 읽기 |
 | Fluent Bit | `/lms/*` 로그 쓰기, 로그 버킷에 저장 |
 | Grafana | CloudWatch 읽기 |
@@ -172,6 +178,7 @@ AWS 키를 파드나 저장소에 두지 않는다. 파드는 서비스 계정�
 | --- | --- | --- |
 | 실행 환경 | EKS, 2 AZ | Multipass VM 1대(4 vCPU, 8GiB, 40GiB)의 k3s |
 | api | 2개, AZ 분산, PDB | 1개, 분산과 PDB 끔 |
+| 채팅 모델 호출 | LiteLLM 프록시 경유 | 라이브러리로 직접 호출 |
 | DB | RDS | k3s 안의 PostgreSQL + pgvector |
 | 콘텐츠 저장소 | S3 | MinIO |
 | 임베딩 처리 | S3 → SQS → Lambda | content-worker(같은 처리 코드) |
@@ -185,6 +192,7 @@ AWS 키를 파드나 저장소에 두지 않는다. 파드는 서비스 계정�
 | 구성 요소 | 구성 | 1개가 멈추면 |
 | --- | --- | --- |
 | api | 2개, AZ마다 1개, PDB | 남은 AZ의 api가 응답 |
+| LiteLLM | 2개, AZ마다 1개, PDB | 남은 1개가 모델 호출을 처리. 둘 다 멈추면 튜터와 재평가가 실패하고, 주소를 비우면 직접 호출로 돌아간다 |
 | 워커 노드 | 2대, AZ마다 1대 | 남은 노드가 응답, Auto Scaling이 새 노드 생성 |
 | RDS | Multi-AZ | 대기 인스턴스로 자동 전환, 보통 1~2분 중단 |
 | ALB | 2 AZ | AWS가 처리 |
@@ -215,6 +223,7 @@ NAT를 AZ마다 두지 않은 것은 비용 때문이다(1개에 하루 약 $1.5
 ```
 lms_infra/
 ├── terraform/          # AWS 리소스 (VPC, EKS, RDS, S3, SQS, Lambda, ECR, IAM, ACM, 알람)
+├── litellm/            # LiteLLM 프록시 이미지 (Dockerfile, 모델 목록)
 ├── charts/
 │   ├── lms/            # web·api·MCP·LiteLLM 앱 차트
 │   └── monitoring/     # Prometheus·Tempo·OTel·Fluent Bit 값, Grafana 대시보드

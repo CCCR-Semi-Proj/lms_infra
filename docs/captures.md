@@ -11,7 +11,7 @@
 | [ ] | `route-db.png` | 라우트 테이블 `lms-1jo-db` → 라우팅 | local 하나만 |
 | [ ] | `sg-rds.png` | 보안 그룹 `lms-1jo-rds` → 인바운드 | 5432, 출발지가 보안 그룹 2개 |
 | [ ] | `nodes-az.png` | EC2 → 인스턴스 | 2대, 2a와 2c, 퍼블릭 IP 없음 |
-| [ ] | `pods-az.png` | 터미널: `kubectl get pods -n lms -o wide` | api가 서로 다른 노드 |
+| [ ] | `pods-az.png` | 터미널: `kubectl get pods -n lms -o wide` | api와 litellm이 각각 서로 다른 노드 |
 | [ ] | `rds-multiaz.png` | RDS → lms-1jo → 구성 | 다중 AZ 예, 보조 영역 2c |
 | [ ] | `alb-az.png` | 로드 밸런서 → 네트워크 매핑 | 2a, 2c |
 | [ ] | `alb-rules.png` | 로드 밸런서 → 443 리스너 규칙 | /api, /grafana, 그 외 |
