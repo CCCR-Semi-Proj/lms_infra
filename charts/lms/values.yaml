@@ -34,6 +34,9 @@ externalSecrets:
   openai:
     remoteKey: lms/openai
     data: {OPENAI_API_KEY: OPENAI_API_KEY}    # {"OPENAI_API_KEY": "..."}
+  litellm:                  # {"LITELLM_MASTER_KEY": "sk-..."}. 프록시와 백엔드가 같은 키를 쓴다
+    remoteKey: lms/litellm
+    data: {LITELLM_MASTER_KEY: LITELLM_MASTER_KEY, LMS_LITELLM_API_KEY: LITELLM_MASTER_KEY}
   demo-seed:                # 데모 계정 비밀번호 JSON 전체({"demo-admin": "...", ...})를 그대로 넣는다
     remoteKey: lms/demo-seed
     data: {LMS_DEMO_PASSWORDS: ""}
@@ -161,20 +164,23 @@ mcp:
     requests: {cpu: 100m, memory: 256Mi}
     limits: {memory: 512Mi}
 
+# LiteLLM 프록시(litellm/). 멈추면 튜터와 재평가가 모두 멈추므로 api처럼 AZ마다 1개씩 둔다.
 litellm:
   enabled: false
   image: {repository: "", tag: ""}
-  replicas: 1
+  replicas: 2
   port: 4000
   priorityClassName: lms-high
-  probes: {readinessPath: /health/readiness, livenessPath: /health/liveliness}
+  probes: {readinessPath: /health/readiness, livenessPath: /health/liveliness, startupSeconds: 180}  # CPU 1개로 약 24초
+  zoneSpread: true
+  pdb: {minAvailable: 1}
   env: {}
-  secrets: []
+  secrets: [litellm]
   serviceAccount:
     annotations: {}         # eks.amazonaws.com/role-arn: <irsa_role_arns.litellm>
   resources:
     requests: {cpu: 250m, memory: 512Mi}
-    limits: {memory: 1Gi}
+    limits: {memory: 1Gi}      # 로컬 측정: 요청이 없을 때 448MiB, 동시 20건에서 571MiB
 
 # 확인용 nginx(앱 이미지가 없을 때 ALB·Ingress 경로를 시험). 태그는 고정.
 smoke:
