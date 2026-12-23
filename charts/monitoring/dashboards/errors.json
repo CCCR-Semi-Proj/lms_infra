@@ -1,0 +1,439 @@
+{
+  "uid": "lms-errors",
+  "title": "LMS 오류 진단",
+  "tags": [
+    "lms",
+    "errors"
+  ],
+  "timezone": "browser",
+  "schemaVersion": 39,
+  "version": 1,
+  "refresh": "30s",
+  "time": {
+    "from": "now-6h",
+    "to": "now"
+  },
+  "panels": [
+    {
+      "id": 1,
+      "title": "안내",
+      "type": "text",
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 24,
+        "h": 5
+      },
+      "options": {
+        "mode": "markdown",
+        "content": "**보는 순서** ① 실패한 API와 상태 코드 → ② 같은 시각의 파드 상태([LMS 서비스 상태](/grafana/d/lms-services)) → ③ 실패한 요청의 Trace ID를 눌러 멈춘 단계 확인\n\n**튜터 503의 트레이스 읽기** 모델 호출 없이 끝남: 시험 진행 중이거나 모델 설정 누락 · 모델 호출에 오류 표시: Bedrock 호출 실패 · 모델 호출은 정상인데 503: 모델 응답을 읽지 못함\n\n503으로 실패한 질문은 대화로 저장되지 않아 맨 아래 표에 나오지 않습니다. 트레이스는 72시간만 보관합니다."
+      }
+    },
+    {
+      "id": 2,
+      "title": "API 오류율 (5xx)",
+      "type": "timeseries",
+      "description": "전체 API 요청 중 5xx 비율(5분 평균). 상태 확인용 요청은 뺀 값",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 5,
+        "w": 8,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "100 * (sum(rate(http_requests_total{namespace=\"lms\",route!~\"/health|/metrics\",status=~\"5..\"}[5m])) or vector(0)) / sum(rate(http_requests_total{namespace=\"lms\",route!~\"/health|/metrics\"}[5m]))",
+          "legendFormat": "오류율"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent",
+          "min": 0,
+          "custom": {
+            "axisSoftMax": 5,
+            "fillOpacity": 20
+          },
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "red"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "hidden"
+        },
+        "tooltip": {
+          "mode": "single"
+        }
+      }
+    },
+    {
+      "id": 3,
+      "title": "API별 5xx 발생 (5분 단위)",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "gridPos": {
+        "x": 8,
+        "y": 5,
+        "w": 16,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "sum by (route, status) (increase(http_requests_total{namespace=\"lms\",route!~\"/health|/metrics\",status=~\"5..\"}[5m])) > 0",
+          "legendFormat": "{{route}} {{status}}",
+          "interval": "5m"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "suffix:건",
+          "min": 0,
+          "decimals": 0,
+          "custom": {
+            "drawStyle": "bars",
+            "fillOpacity": 60,
+            "stacking": {
+              "mode": "normal"
+            }
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      }
+    },
+    {
+      "id": 4,
+      "title": "실패한 API (선택한 기간)",
+      "type": "table",
+      "description": "4xx는 잘못된 요청이나 로그인·권한 문제, 5xx는 서버 문제. 건수는 추정값",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 13,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "sort_desc(sum by (route, status) (increase(http_requests_total{namespace=\"lms\",route!~\"/health|/metrics\",status=~\"4..|5..\"}[$__range])) >= 0.5)",
+          "instant": true,
+          "range": false,
+          "format": "table"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "건수"
+            },
+            "properties": [
+              {
+                "id": "decimals",
+                "value": 0
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "API"
+            },
+            "properties": [
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "type": "value",
+                    "options": {
+                      "unmatched": {
+                        "text": "없는 주소"
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "Time": true
+            },
+            "renameByName": {
+              "route": "API",
+              "status": "상태 코드",
+              "Value": "건수"
+            },
+            "indexByName": {
+              "route": 0,
+              "status": 1,
+              "Value": 2
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "title": "느린 API (p95, 선택한 기간)",
+      "type": "table",
+      "description": "요청 100개 중 95개가 이 시간 안에 끝남. 10초가 넘는 값은 10초로 표시됨",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 13,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "topk(10, histogram_quantile(0.95, sum by (le, route) (rate(http_request_duration_seconds_bucket{namespace=\"lms\",route!~\"/health|/metrics\"}[$__range]))) > 0)",
+          "instant": true,
+          "range": false,
+          "format": "table"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "응답 시간"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "s"
+              },
+              {
+                "id": "decimals",
+                "value": 2
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "API"
+            },
+            "properties": [
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "type": "value",
+                    "options": {
+                      "unmatched": {
+                        "text": "없는 주소"
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "Time": true
+            },
+            "renameByName": {
+              "route": "API",
+              "Value": "응답 시간"
+            },
+            "indexByName": {
+              "route": 0,
+              "Value": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "title": "실패한 요청 (Trace ID를 누르면 처리 단계)",
+      "type": "table",
+      "datasource": {
+        "type": "tempo",
+        "uid": "tempo"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 21,
+        "w": 24,
+        "h": 10
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "tempo",
+            "uid": "tempo"
+          },
+          "queryType": "traceql",
+          "query": "{resource.service.name=\"lms-api\" && status=error}",
+          "limit": 50,
+          "tableType": "traces"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "title": "튜터 대화와 차단 이유",
+      "type": "table",
+      "description": "마스킹한 질문의 앞 60자. 자료 없음: 교재에서 근거를 찾지 못함",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "lms-postgres"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 31,
+        "w": 24,
+        "h": 12
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "lms-postgres"
+          },
+          "rawQuery": true,
+          "editorMode": "code",
+          "format": "table",
+          "rawSql": "SELECT t.created_at AS \"시각\", h.user_id AS \"계정\", CASE t.mode WHEN 'study' THEN '학습' WHEN 'exam' THEN '시험' ELSE t.mode END AS \"모드\", CASE t.status WHEN 'answered' THEN '답변' WHEN 'not_found' THEN '자료 없음' WHEN 'blocked' THEN '차단' ELSE t.status END AS \"결과\", e.reason AS \"차단 이유\", left(t.safe_message, 60) AS \"질문\", t.trace_id AS \"트레이스 ID\" FROM lms_mvp.tutor_turns t JOIN lms_mvp.tutor_threads h USING (thread_id) LEFT JOIN lms_mvp.harness_events e ON e.turn_id = t.turn_id AND e.outcome = 'blocked' WHERE $__timeFilter(t.created_at) ORDER BY t.created_at DESC LIMIT 100"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "시각"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 170
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "모드"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 70
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "결과"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 90
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "트레이스 ID"
+            },
+            "properties": [
+              {
+                "id": "links",
+                "value": [
+                  {
+                    "title": "트레이스 보기",
+                    "url": "",
+                    "internal": {
+                      "datasourceUid": "tempo",
+                      "datasourceName": "Tempo",
+                      "query": {
+                        "refId": "A",
+                        "queryType": "traceql",
+                        "query": "${__value.raw}"
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "templating": {
+    "list": []
+  },
+  "editable": false
+}
