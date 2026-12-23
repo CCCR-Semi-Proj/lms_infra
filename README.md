@@ -63,6 +63,16 @@ fields @timestamp, service, message, status_code
 
 알림은 두 갈래다. `notify: slack` 라벨이 붙은 Prometheus 알람은 Alertmanager → n8n → Slack으로, CloudWatch 알람은 SNS → 이메일로 간다. n8n 워크플로의 원본은 `charts/monitoring/workflows/`이며 화면에서 고친 내용은 파드가 다시 뜨면 사라진다.
 
+## 하루 운영 비용
+
+| 구분 | 하루 | 기준 |
+| --- | --- | --- |
+| AWS | $14.15 | 현재 구성을 24시간 운영 |
+| LLM | $1.42 | 12/22 실제 호출(튜터 질문 82건) |
+| **합계** | **$15.58** | 부가세, 크레딧 제외 |
+
+항목별 계산과 단가 출처는 [docs/cost.md](docs/cost.md)에 있다.
+
 ## 삭제 순서
 
 1. `enable_alb_record = false`로 apply (Alias 레코드 제거. ALB가 없으면 plan이 실패한다)
