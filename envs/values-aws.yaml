@@ -16,8 +16,8 @@ api:
   enabled: true
   image:
     repository: 871528008257.dkr.ecr.ap-northeast-2.amazonaws.com/lms/api
-    tag: "62cc204"
-  deployedAt: "2026-12-23T06:03:44Z"
+    tag: "f8070fb"
+  deployedAt: "2026-12-23T06:25:21Z"
   # 관리자 "시스템 상태" 화면의 Grafana 링크와 트레이스 링크({trace_id}는 백엔드가 채운다)
   env:
     LMS_AWS_DOCS_SCOPE_FILE: /app/config/aws-docs-scope.json
@@ -40,7 +40,7 @@ mcp:
   enabled: true
   image:
     repository: 871528008257.dkr.ecr.ap-northeast-2.amazonaws.com/lms/mcp
-    tag: "62cc204"
+    tag: "f8070fb"
 litellm:
   image:
     repository: 871528008257.dkr.ecr.ap-northeast-2.amazonaws.com/lms/litellm
