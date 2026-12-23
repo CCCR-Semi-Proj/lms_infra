@@ -177,7 +177,7 @@ AWS 키를 파드나 저장소에 두지 않는다. 파드는 서비스 계정�
 | 항목 | AWS(`values-aws.yaml`) | 로컬(`values-local.yaml`) |
 | --- | --- | --- |
 | 실행 환경 | EKS, 2 AZ | Multipass VM 1대(4 vCPU, 8GiB, 40GiB)의 k3s |
-| api | 2개, AZ 분산, PDB | 1개, 분산과 PDB 끔 |
+| web, api | 각 2개, AZ 분산, PDB | 각 1개, 분산과 PDB 끔 |
 | 채팅 모델 호출 | LiteLLM 프록시 경유 | 라이브러리로 직접 호출 |
 | DB | RDS | k3s 안의 PostgreSQL + pgvector |
 | 콘텐츠 저장소 | S3 | MinIO |
@@ -191,12 +191,11 @@ AWS 키를 파드나 저장소에 두지 않는다. 파드는 서비스 계정�
 
 | 구성 요소 | 구성 | 1개가 멈추면 |
 | --- | --- | --- |
-| api | 2개, AZ마다 1개, PDB | 남은 AZ의 api가 응답 |
+| web, api | 각 2개, AZ마다 1개, PDB | 남은 AZ의 파드가 응답 |
 | LiteLLM | 2개, AZ마다 1개, PDB | 남은 1개가 모델 호출을 처리. 둘 다 멈추면 튜터와 재평가가 실패하고, 주소를 비우면 직접 호출로 돌아간다 |
 | 워커 노드 | 2대, AZ마다 1대 | 남은 노드가 응답, Auto Scaling이 새 노드 생성 |
 | RDS | Multi-AZ | 대기 인스턴스로 자동 전환, 보통 1~2분 중단 |
 | ALB | 2 AZ | AWS가 처리 |
-| **web** | 1개 | 새 파드가 뜰 때까지 화면 접속 불가. 이미 열린 화면의 API 호출은 가능 |
 | **mcp, review-worker** | 각 1개 | 이의신청과 신고 처리가 잠시 밀림. 작업은 RDS에 남아 다시 뜨면 이어서 처리 |
 | **vision-worker** | 1개 | 시험 자리 상태 갱신이 잠시 멈춤 |
 | **NAT Gateway** | 1개(2a) | 아래 참고 |

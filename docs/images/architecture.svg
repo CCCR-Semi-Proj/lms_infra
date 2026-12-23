@@ -90,7 +90,7 @@
 <text x="1210.0" y="181" class="t">인터넷 게이트웨이</text>
 <rect x="330" y="395" width="150" height="60" rx="6" fill="#fff" stroke="#1d6fd8" stroke-width="1.6"/>
 <text x="405.0" y="422" class="t">web</text>
-<text x="405.0" y="438" class="s">화면 · 1개</text>
+<text x="405.0" y="438" class="s">2개 (2a, 2c) · PDB</text>
 <rect x="510" y="395" width="190" height="60" rx="6" fill="#fff" stroke="#1d6fd8" stroke-width="1.6"/>
 <text x="605.0" y="422" class="t">api (2a)</text>
 <text x="605.0" y="438" class="s">LangGraph 튜터 · 하네스</text>
