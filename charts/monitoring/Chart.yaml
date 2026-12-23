@@ -1,6 +1,6 @@
 apiVersion: v2
 name: monitoring
-description: LMS 모니터링(kube-prometheus-stack·Tempo·OpenTelemetry Collector)과 대시보드
+description: LMS 모니터링(kube-prometheus-stack·Tempo·OpenTelemetry Collector), 로그 전송(Fluent Bit), 알림(n8n), 대시보드
 type: application
 version: 0.1.0
 dependencies:
@@ -13,3 +13,6 @@ dependencies:
   - name: opentelemetry-collector
     version: 0.185.0
     repository: https://open-telemetry.github.io/opentelemetry-helm-charts
+  - name: fluent-bit
+    version: 0.59.1
+    repository: https://fluent.github.io/helm-charts
