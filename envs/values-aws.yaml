@@ -11,7 +11,7 @@ web:
   enabled: true
   image:
     repository: 871528008257.dkr.ecr.ap-northeast-2.amazonaws.com/lms/web
-    tag: "fd0ae09"
+    tag: "2f75027"
 api:
   enabled: true
   image:
