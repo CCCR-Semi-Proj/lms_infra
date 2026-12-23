@@ -48,6 +48,10 @@ state 버킷(`lms-1jo-tfstate`)은 콘솔에서 한 번만 만든다. 버전 관
 
 [docs/day1-runbook.md](docs/day1-runbook.md)를 따른다.
 
+## 팀원 DB 접속
+
+[docs/db-access.md](docs/db-access.md)를 따른다.
+
 ## 삭제 순서
 
 1. `enable_alb_record = false`로 apply (Alias 레코드 제거. ALB가 없으면 plan이 실패한다)

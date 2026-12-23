@@ -17,3 +17,6 @@ rds_multi_az = true     # INFRA-12: 2a 기본 + 2c 대기
 # sjinfra.kr → ALB Alias 레코드. ALB는 Ingress가 만들므로 Ingress가 생긴 뒤 true로 바꿔 apply한다.
 # ALB가 다시 생기면 apply를 한 번 더 실행한다. 삭제할 때는 false로 apply한 뒤 Ingress를 지운다.
 enable_alb_record = false
+
+# DB 편집 권한을 줄 팀원(docs/db-access.md). 예: ["kim", "lee"]
+db_editors = []
