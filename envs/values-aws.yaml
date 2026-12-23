@@ -11,7 +11,7 @@ web:
   enabled: true
   image:
     repository: 871528008257.dkr.ecr.ap-northeast-2.amazonaws.com/lms/web
-    tag: "0dbf424"
+    tag: "df6a572"
 api:
   enabled: true
   image:
@@ -26,7 +26,7 @@ api:
     LMS_GRAFANA_TRACE_URL_TEMPLATE: "https://sjinfra.kr/grafana/explore?schemaVersion=1&orgId=1&panes=%7B%22a%22%3A%7B%22datasource%22%3A%22tempo%22%2C%22queries%22%3A%5B%7B%22refId%22%3A%22A%22%2C%22datasource%22%3A%7B%22type%22%3A%22tempo%22%2C%22uid%22%3A%22tempo%22%7D%2C%22queryType%22%3A%22traceql%22%2C%22limit%22%3A20%2C%22query%22%3A%22{trace_id}%22%7D%5D%2C%22range%22%3A%7B%22from%22%3A%22now-24h%22%2C%22to%22%3A%22now%22%7D%7D%7D"
     OTEL_EXPORTER_OTLP_ENDPOINT: http://otel-collector.monitoring:4318
     OTEL_SERVICE_NAME: lms-api
-    LMS_LITELLM_URL: http://litellm.lms:4000   # 채팅 모델은 프록시로. 지우면 Bedrock을 직접 부른다(임베딩은 항상 직접)
+    LMS_LITELLM_URL: http://litellm.lms:4000 # 채팅 모델은 프록시로. 지우면 Bedrock을 직접 부른다(임베딩은 항상 직접)
   secrets: [db, auth, openai, litellm]
   serviceAccount:
     annotations:
