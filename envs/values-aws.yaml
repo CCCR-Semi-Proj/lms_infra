@@ -16,8 +16,8 @@ api:
   enabled: true
   image:
     repository: 871528008257.dkr.ecr.ap-northeast-2.amazonaws.com/lms/api
-    tag: "1c59c97"
-  deployedAt: "2026-12-23T07:39:04Z"
+    tag: "2c519c7"
+  deployedAt: "2026-12-23T09:28:37Z"
   # 관리자 "시스템 상태" 화면의 Grafana 링크와 트레이스 링크({trace_id}는 백엔드가 채운다)
   env:
     LMS_AWS_DOCS_SCOPE_FILE: /app/config/aws-docs-scope.json
@@ -44,7 +44,7 @@ mcp:
   enabled: true
   image:
     repository: 871528008257.dkr.ecr.ap-northeast-2.amazonaws.com/lms/mcp
-    tag: "1c59c97"
+    tag: "2c519c7"
 # LiteLLM 프록시. 태그는 litellm 워크플로가 올린 커밋 해시를 사람이 PR로 바꾼다.
 litellm:
   enabled: true
