@@ -37,6 +37,10 @@ module "eks" {
       min_size                       = 2
       max_size                       = 3
       desired_size                   = 2
+      # 팀원 DB 터널(db_access.tf)이 노드를 거친다
+      iam_role_additional_policies = {
+        ssm = "arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore"
+      }
     }
   }
 }

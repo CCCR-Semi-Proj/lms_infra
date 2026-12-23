@@ -109,3 +109,15 @@ variable "enable_alb_record" {
   type        = bool
   default     = false
 }
+
+# ---- 팀원 DB 접속 ----
+variable "db_editors" {
+  description = "DB 편집 권한을 줄 팀원의 짧은 영문 이름. IAM 사용자 lms-1jo-db-<이름>을 만든다. 공개 저장소이므로 tfvars에만 적는다"
+  type        = set(string)
+  default     = []
+
+  validation {
+    condition     = alltrue([for n in var.db_editors : can(regex("^[a-z][a-z0-9_]{1,20}$", n))])
+    error_message = "이름은 영문 소문자로 시작하고 소문자, 숫자, _만 쓴다(2~21자)."
+  }
+}
