@@ -1,4 +1,5 @@
 {
+  "links": [{"title": "LMS 대시보드", "type": "dashboards", "tags": ["lms"], "asDropdown": false, "includeVars": false, "keepTime": true, "targetBlank": false, "icon": "external link"}],
   "uid": "lms-harness",
   "title": "LMS 하네스",
   "tags": [

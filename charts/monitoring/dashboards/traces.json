@@ -1,4 +1,5 @@
 {
+  "links": [{"title": "LMS 대시보드", "type": "dashboards", "tags": ["lms"], "asDropdown": false, "includeVars": false, "keepTime": true, "targetBlank": false, "icon": "external link"}],
   "uid": "lms-traces",
   "title": "LMS 트레이스",
   "tags": [

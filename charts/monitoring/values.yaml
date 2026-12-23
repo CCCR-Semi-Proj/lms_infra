@@ -1,4 +1,4 @@
-# 모니터링 스택(monitoring 네임스페이스). AWS 한 환경만 쓰므로 환경별 values 파일 없이 여기에 둔다.
+# 모니터링 스택(monitoring 네임스페이스, n8n만 ops). AWS 한 환경만 쓰므로 환경별 values 파일 없이 여기에 둔다.
 # 노드가 t3.large 2대라 requests를 작게 잡는다. 모든 파드는 PriorityClass lms-low.
 # 계정 ID·ARN·RDS 주소는 비밀값이 아니다. 비밀번호는 ExternalSecret(templates/externalsecrets.yaml)으로만 받는다.
 
@@ -50,14 +50,50 @@ kube-prometheus-stack:
             resources:
               requests: {storage: 10Gi}
 
-  # 수신자는 기본값(null)으로 둔다. INFRA-11에서 n8n 웹훅을 연결한다.
+  # notify: slack 라벨이 붙은 알람만 n8n을 거쳐 Slack으로 보낸다. 차트 기본 알람은 화면에서만 본다.
   alertmanager:
     enabled: true
+    config:
+      route:
+        receiver: "null"
+        group_by: [alertname]
+        group_wait: 10s
+        group_interval: 1m
+        repeat_interval: 4h
+        routes:
+          - receiver: slack
+            matchers: ['notify = "slack"']
+      receivers:
+        - name: "null"
+        - name: slack
+          webhook_configs:
+            - url: http://n8n.ops:5678/webhook/alertmanager
+              send_resolved: true
     alertmanagerSpec:
       priorityClassName: lms-low
       resources:
         requests: {cpu: 10m, memory: 32Mi}
         limits: {memory: 128Mi}
+
+  additionalPrometheusRulesMap:
+    lms:
+      groups:
+        - name: lms
+          rules:
+            # 새로 생긴 상태 코드의 첫 1건은 increase에 잡히지 않는다
+            - alert: LmsApi5xx
+              expr: sum(increase(http_requests_total{namespace="lms", status=~"5.."}[5m])) > 3
+              labels: {severity: warning, notify: slack}
+              annotations:
+                summary: API 5xx 오류 증가
+                description: '최근 5분 동안 5xx 응답이 약 {{ $value | printf "%.0f" }}건 발생했습니다.'
+            - alert: LmsDeploymentUnavailable
+              expr: kube_deployment_spec_replicas{namespace="lms"} - kube_deployment_status_replicas_available{namespace="lms"} > 0
+              for: 1m
+              labels: {severity: critical, notify: slack}
+              annotations:
+                summary: '{{ $labels.deployment }} 파드 부족'
+                description: '{{ $labels.deployment }} 파드 {{ $value }}개가 1분 넘게 준비되지 않았습니다.'
 
   kube-state-metrics:
     priorityClassName: lms-low
@@ -209,3 +245,97 @@ opentelemetry-collector:
           receivers: [otlp]
           processors: [memory_limiter, batch]
           exporters: [otlp]
+
+# lms 네임스페이스 앱 로그 → CloudWatch Logs(/lms/app, 7일)와 S3(logs-archive).
+# 두 곳 모두 request_id로 찾을 수 있게 앱이 남긴 JSON 필드를 맨 위로 올린다.
+fluent-bit:
+  fullnameOverride: fluent-bit
+  priorityClassName: lms-low
+  testFramework: {enabled: false}
+  rbac: {create: false}   # 파일 이름에서 파드·서비스를 읽어 쿠버네티스 API를 쓰지 않는다
+  serviceAccount:
+    name: fluent-bit      # IRSA 신뢰 조건(monitoring:fluent-bit)과 같아야 한다
+    annotations:
+      eks.amazonaws.com/role-arn: arn:aws:iam::871528008257:role/lms-1jo-irsa-fluent-bit
+  resources:
+    requests: {cpu: 20m, memory: 48Mi}
+    limits: {memory: 192Mi}
+  tolerations:
+    - operator: Exists
+  lifecycle:
+    preStop:
+      sleep: {seconds: 5}
+  daemonSetVolumes:
+    - name: varlog
+      hostPath: {path: /var/log}
+    - name: state   # 읽은 위치와 S3로 보내기 전 버퍼. 파드가 다시 떠도 이어서 보낸다
+      hostPath: {path: /var/lib/fluent-bit, type: DirectoryOrCreate}
+  daemonSetVolumeMounts:
+    - {name: varlog, mountPath: /var/log, readOnly: true}
+    - {name: state, mountPath: /state}
+  config:
+    customParsers: |
+      [PARSER]
+          Name    container_path
+          Format  regex
+          Regex   ^/var/log/containers/(?<pod>[^_]+)_lms_(?<service>.+)-[0-9a-f]{64}\.log$
+    # psql로 시작하는 임시 관리용 파드는 화면에 출력한 내용이 남을 수 있어 제외한다
+    inputs: |
+      [INPUT]
+          Name              tail
+          Tag               lms.*
+          Path              /var/log/containers/*_lms_*.log
+          Exclude_Path      /var/log/containers/psql*
+          Path_Key          path
+          multiline.parser  cri
+          Refresh_Interval  10
+          DB                /state/tail.db
+          Mem_Buf_Limit     10MB
+          Skip_Long_Lines   On
+    filters: |
+      [FILTER]
+          Name          parser
+          Match         lms.*
+          Key_Name      path
+          Parser        container_path
+          Reserve_Data  On
+      [FILTER]
+          Name          parser
+          Match         lms.*
+          Key_Name      log
+          Parser        json
+          Reserve_Data  On
+      [FILTER]
+          Name          record_modifier
+          Match         lms.*
+          Remove_key    _p
+          Remove_key    time
+    outputs: |
+      [OUTPUT]
+          Name                 cloudwatch_logs
+          Match                lms.*
+          region               ap-northeast-2
+          log_group_name       /lms/app
+          log_stream_prefix    app-
+          log_stream_template  $pod
+          Retry_Limit          5
+      [OUTPUT]
+          Name             s3
+          Match            lms.*
+          region           ap-northeast-2
+          bucket           lms-1jo-logs-archive
+          s3_key_format    /app/%Y/%m/%d/%H%M%S-$UUID.gz
+          compression      gzip
+          use_put_object   On
+          total_file_size  10M
+          upload_timeout   1m
+          store_dir        /state/s3
+          Retry_Limit      5
+
+# Alertmanager → n8n → Slack(templates/n8n.yaml)
+n8n:
+  namespace: ops
+  image: docker.n8n.io/n8nio/n8n:3.7.4
+  resources:
+    requests: {cpu: 30m, memory: 416Mi}
+    limits: {memory: 768Mi}

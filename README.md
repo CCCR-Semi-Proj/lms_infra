@@ -52,6 +52,17 @@ state 버킷(`lms-1jo-tfstate`)은 콘솔에서 한 번만 만든다. 버전 관
 
 [docs/db-access.md](docs/db-access.md)를 따른다.
 
+## 로그와 알림
+
+앱 로그는 Fluent Bit가 CloudWatch Logs(`/lms/app`, 7일)와 S3(`lms-1jo-logs-archive`의 `app/연/월/일/`)로 보낸다. 요청 하나는 CloudWatch Logs Insights에서 `request_id`로 찾는다.
+
+```
+fields @timestamp, service, message, status_code
+| filter request_id = "req_..."
+```
+
+알림은 두 갈래다. `notify: slack` 라벨이 붙은 Prometheus 알람은 Alertmanager → n8n → Slack으로, CloudWatch 알람은 SNS → 이메일로 간다. n8n 워크플로의 원본은 `charts/monitoring/workflows/`이며 화면에서 고친 내용은 파드가 다시 뜨면 사라진다.
+
 ## 삭제 순서
 
 1. `enable_alb_record = false`로 apply (Alias 레코드 제거. ALB가 없으면 plan이 실패한다)
