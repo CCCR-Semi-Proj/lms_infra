@@ -12,7 +12,7 @@ eks_version      = ""   # EKS 표준 지원 버전 중 최신
 admin_cidrs      = []   # EKS API에 접근할 조원 IP(/32)
 postgres_version = ""   # pgvector 지원 RDS PostgreSQL 버전
 
-rds_multi_az = false    # 12/22에 true
+rds_multi_az = true     # INFRA-12: 2a 기본 + 2c 대기
 
 # sjinfra.kr → ALB Alias 레코드. ALB는 Ingress가 만들므로 Ingress가 생긴 뒤 true로 바꿔 apply한다.
 # ALB가 다시 생기면 apply를 한 번 더 실행한다. 삭제할 때는 false로 apply한 뒤 Ingress를 지운다.
