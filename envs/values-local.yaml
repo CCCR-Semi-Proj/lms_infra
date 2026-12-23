@@ -3,6 +3,10 @@ global:
   env: local
   otelEndpoint: ""
 
+web:
+  replicas: 1
+  zoneSpread: false
+  pdb: null
 api:
   replicas: 1
   zoneSpread: false   # 로컬 노드에는 zone 레이블이 없어 DoNotSchedule이면 Pending이 된다
