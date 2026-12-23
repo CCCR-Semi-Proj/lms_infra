@@ -38,6 +38,7 @@
 terraform/   versions.tf backend.tf providers.tf locals.tf variables.tf outputs.tf
              vpc.tf dns.tf ecr.tf github_oidc.tf budget.tf eks.tf irsa.tf rds.tf secrets.tf s3.tf sqs.tf
              (T-I09에 lambda.tf, T-I11에 monitoring.tf 추가) policies/
+litellm/             LiteLLM 프록시 이미지(Dockerfile, config.yaml). main에 합쳐지면 litellm 워크플로가 ECR에 올린다
 charts/lms/          web·api·mcp·litellm
 charts/monitoring/   kube-prometheus-stack·tempo·otel-collector·fluent-bit 값, dashboards/
 envs/                values-aws.yaml, values-local.yaml

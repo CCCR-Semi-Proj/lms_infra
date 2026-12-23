@@ -1,0 +1,23 @@
+# model_name은 DB llm_models의 모델 ID와 글자까지 같아야 한다. 다르면 튜터가 503을 돌려준다.
+# 관리자 화면에 모델을 추가하면 여기에도 추가하고 이미지를 다시 배포한다.
+model_list:
+  - model_name: bedrock/global.anthropic.claude-sonnet-4-6
+    litellm_params: {model: bedrock/global.anthropic.claude-sonnet-4-6, aws_region_name: ap-northeast-2}
+  - model_name: bedrock/global.anthropic.claude-haiku-4-5-20251001-v1:0
+    litellm_params: {model: "bedrock/global.anthropic.claude-haiku-4-5-20251001-v1:0", aws_region_name: ap-northeast-2}
+  - model_name: bedrock/apac.amazon.nova-pro-v1:0
+    litellm_params: {model: "bedrock/apac.amazon.nova-pro-v1:0", aws_region_name: ap-northeast-2}
+  - model_name: bedrock/global.amazon.nova-2-lite-v1:0
+    litellm_params: {model: "bedrock/global.amazon.nova-2-lite-v1:0", aws_region_name: ap-northeast-2}
+
+litellm_settings:
+  drop_params: true
+  request_timeout: 30   # 백엔드 제한 시간과 같다
+  num_retries: 0        # 백엔드가 재시도하지 않는다. 여기서 재시도하면 비용이 중복된다
+
+router_settings:
+  num_retries: 0
+  disable_cooldowns: true   # 모델마다 배포가 하나뿐이라 잠시 빼면 그동안 그 모델 호출이 모두 실패한다
+
+general_settings:
+  master_key: os.environ/LITELLM_MASTER_KEY

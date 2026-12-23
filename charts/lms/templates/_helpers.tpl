@@ -91,6 +91,15 @@ livenessProbe:
   periodSeconds: 30
   timeoutSeconds: 5
 {{- else if and .port $p.readinessPath }}
+{{- with $p.startupSeconds }}
+startupProbe:
+  httpGet:
+    path: {{ $p.livenessPath | default $p.readinessPath }}
+    port: http
+  periodSeconds: 10
+  timeoutSeconds: 3
+  failureThreshold: {{ div . 10 }}
+{{- end }}
 readinessProbe:
   httpGet:
     path: {{ $p.readinessPath }}

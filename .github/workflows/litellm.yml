@@ -1,0 +1,40 @@
+# litellm/이 바뀌면 이미지를 만들고, main에 합쳐지면 ECR lms/litellm에 올린다.
+# values의 litellm.image.tag는 사람이 PR로 바꾼다(실행 요약에 태그가 나온다).
+name: litellm
+
+on:
+  pull_request:
+    paths: ["litellm/**", ".github/workflows/litellm.yml"]
+  push:
+    branches: [main]
+    paths: ["litellm/**", ".github/workflows/litellm.yml"]
+
+permissions:
+  id-token: write
+  contents: read
+
+jobs:
+  image:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - run: docker build -t litellm litellm
+
+      - if: github.event_name == 'push'
+        uses: aws-actions/configure-aws-credentials@v6
+        with:
+          role-to-assume: ${{ vars.AWS_ROLE_ARN }}
+          aws-region: ap-northeast-2
+
+      - if: github.event_name == 'push'
+        id: ecr
+        uses: aws-actions/amazon-ecr-login@v2
+
+      - if: github.event_name == 'push'
+        env:
+          REPO: ${{ steps.ecr.outputs.registry }}/lms/litellm
+        run: |
+          IMAGE="$REPO:${GITHUB_SHA::7}"
+          docker manifest inspect "$IMAGE" >/dev/null 2>&1 || { docker tag litellm "$IMAGE"; docker push "$IMAGE"; }
+          echo "litellm.image.tag: ${IMAGE##*:}" >> "$GITHUB_STEP_SUMMARY"
