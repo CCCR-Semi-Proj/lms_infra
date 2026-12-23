@@ -59,6 +59,11 @@ variable "budget_amount_usd" {
 variable "budget_emails" {
   description = "예산 알림을 받을 이메일"
   type        = list(string)
+
+  validation {
+    condition     = alltrue([for e in var.budget_emails : can(regex("^[^<>@[:space:]]+@[^<>@[:space:]]+$", e))])
+    error_message = "이메일 주소만 적는다. 꺾쇠(< >)나 공백은 넣지 않는다."
+  }
 }
 
 # ---- EKS ----
