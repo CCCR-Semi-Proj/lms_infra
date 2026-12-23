@@ -41,10 +41,12 @@ mcp:
   image:
     repository: 871528008257.dkr.ecr.ap-northeast-2.amazonaws.com/lms/mcp
     tag: "1c59c97"
+# LiteLLM 프록시. 태그는 litellm 워크플로가 올린 커밋 해시를 사람이 PR로 바꾼다.
 litellm:
+  enabled: true
   image:
     repository: 871528008257.dkr.ecr.ap-northeast-2.amazonaws.com/lms/litellm
-    tag: ""
+    tag: "de47805"
   serviceAccount:
     annotations:
       eks.amazonaws.com/role-arn: arn:aws:iam::871528008257:role/lms-1jo-irsa-litellm
