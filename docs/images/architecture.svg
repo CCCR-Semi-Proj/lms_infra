@@ -1,0 +1,295 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2000 1396" width="2000" height="1396" font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif"><title>LMS 전체 구성도</title><defs><marker id="user" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1d6fd8"/></marker><marker id="ext" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8a3ffc"/></marker><marker id="doc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#198038"/></marker><marker id="dep" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#d9730d"/></marker><marker id="obs" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#007d79"/></marker><marker id="sec" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#c0263c"/></marker><marker id="db" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#444c56"/></marker></defs><style>.t{font-size:15px;font-weight:700;text-anchor:middle;fill:#1f2328}.s{font-size:12px;text-anchor:middle;fill:#424a53}.g{font-size:14px;font-weight:700}.n{font-size:12px;font-weight:700;text-anchor:middle;fill:#fff}.l{font-size:14px;fill:#1f2328}.h{font-size:22px;font-weight:700;fill:#1f2328}</style><rect width="2000" height="1396" fill="#fff"/><text x="20" y="38" class="h">LMS 전체 구성도</text><rect x="270" y="60" width="1450" height="1290" rx="8" fill="#fbfcfe" stroke="#232f3e" stroke-width="1.5" />
+<text x="280" y="77" class="g" fill="#232f3e">AWS 서울 리전 (ap-northeast-2)</text>
+<rect x="290" y="160" width="1040" height="1150" rx="8" fill="#f3f8f1" stroke="#4d8a2b" stroke-width="1.5" />
+<text x="300" y="178" class="g" fill="#4d8a2b">VPC 10.0.0.0/16</text>
+<rect x="300" y="190" width="414" height="1110" rx="8" fill="none" stroke="#8c959f" stroke-width="1.5" stroke-dasharray='7 5'/>
+<text x="310" y="1293" class="g" fill="#6e7781">가용 영역 2a</text>
+<rect x="722" y="190" width="598" height="1110" rx="8" fill="none" stroke="#8c959f" stroke-width="1.5" stroke-dasharray='7 5'/>
+<text x="732" y="1293" class="g" fill="#6e7781">가용 영역 2c</text>
+<rect x="305" y="196" width="1010" height="92" rx="8" fill="#e3f1da" stroke="#a9cf93" stroke-width="1.5" />
+<text x="1305" y="281" class="s" text-anchor="end" style="text-anchor:end">퍼블릭 서브넷</text>
+<rect x="305" y="308" width="1010" height="844" rx="8" fill="#e4eefb" stroke="#a5c4ec" stroke-width="1.5" />
+<text x="1305" y="326" class="s" style="text-anchor:end">앱 서브넷 (프라이빗)</text>
+<rect x="305" y="1166" width="1010" height="108" rx="8" fill="#efe6fb" stroke="#c3a6ec" stroke-width="1.5" />
+<text x="1305" y="1266" class="s" style="text-anchor:end">데이터 서브넷 (인터넷 경로 없음)</text>
+<rect x="312" y="336" width="810" height="786" rx="8" fill="#fff" stroke="#d9730d" stroke-width="1.5" />
+<text x="322" y="1116" class="g" fill="#d9730d">EKS 1.37 · 워커 t3.large 2대 (2a 1, 2c 1)</text>
+<rect x="320" y="362" width="784" height="280" rx="8" fill="#fafbfc" stroke="#8c959f" stroke-width="1.5" />
+<text x="330" y="379" class="g" fill="#8c959f">lms</text>
+<rect x="320" y="656" width="784" height="224" rx="8" fill="#fafbfc" stroke="#8c959f" stroke-width="1.5" />
+<text x="330" y="673" class="g" fill="#8c959f">monitoring</text>
+<rect x="320" y="898" width="180" height="200" rx="8" fill="#fafbfc" stroke="#8c959f" stroke-width="1.5" />
+<text x="330" y="915" class="g" fill="#8c959f">argocd</text>
+<rect x="510" y="898" width="195" height="200" rx="8" fill="#fafbfc" stroke="#8c959f" stroke-width="1.5" />
+<text x="520" y="915" class="g" fill="#8c959f">external-secrets</text>
+<rect x="735" y="898" width="200" height="200" rx="8" fill="#fafbfc" stroke="#8c959f" stroke-width="1.5" />
+<text x="745" y="915" class="g" fill="#8c959f">ops</text>
+<rect x="945" y="898" width="159" height="200" rx="8" fill="#fafbfc" stroke="#8c959f" stroke-width="1.5" />
+<text x="955" y="915" class="g" fill="#8c959f">kube-system</text>
+<rect x="20" y="84" width="220" height="142" rx="6" fill="#fff" stroke="#1d6fd8" stroke-width="1.6"/>
+<text x="130.0" y="128" class="t">사용자 브라우저</text>
+<text x="130.0" y="144" class="s">수강생 · 강사 · 관리자</text>
+<text x="130.0" y="160" class="s">모의시험 자리 확인은</text>
+<text x="130.0" y="176" class="s">브라우저에서 추론(ONNX)</text>
+<text x="130.0" y="192" class="s">서버에는 상태만 전송</text>
+<rect x="20" y="640" width="220" height="60" rx="6" fill="#fff" stroke="#d9730d" stroke-width="1.6"/>
+<text x="130.0" y="667" class="t">개발자</text>
+<text x="130.0" y="683" class="s">PR → 리뷰 → main 머지</text>
+<rect x="20" y="760" width="220" height="280" rx="6" fill="#fff" stroke="#d9730d" stroke-width="1.6"/>
+<text x="130.0" y="833" class="t">GitHub</text>
+<text x="130.0" y="849" class="s">lms_frontend · lms_backend</text>
+<text x="130.0" y="865" class="s">lms_infra (차트 · values)</text>
+<text x="130.0" y="881" class="s"></text>
+<text x="130.0" y="897" class="s">GitHub Actions</text>
+<text x="130.0" y="913" class="s">ci: 테스트 · 린트 · 빌드</text>
+<text x="130.0" y="929" class="s">release: 이미지 push,</text>
+<text x="130.0" y="945" class="s">values 태그 커밋,</text>
+<text x="130.0" y="961" class="s">Lambda 이미지 갱신</text>
+<text x="130.0" y="977" class="s">(OIDC, 장기 키 없음)</text>
+<rect x="20" y="1160" width="220" height="60" rx="6" fill="#fff" stroke="#444c56" stroke-width="1.6"/>
+<text x="130.0" y="1187" class="t">팀원 (DB 편집)</text>
+<text x="130.0" y="1203" class="s">SSM 터널 · 개인 DB 계정</text>
+<rect x="20" y="1256" width="220" height="74" rx="6" fill="#fff" stroke="#d9730d" stroke-width="1.6"/>
+<text x="130.0" y="1282" class="t">Terraform</text>
+<text x="130.0" y="1298" class="s">AWS 리소스 전체를 관리</text>
+<text x="130.0" y="1314" class="s">apply는 인프라 담당</text>
+<rect x="1760" y="146" width="220" height="60" rx="6" fill="#fff" stroke="#8a3ffc" stroke-width="1.6"/>
+<text x="1870.0" y="173" class="t">OpenAI</text>
+<text x="1870.0" y="189" class="s">임베딩 3-large · 1536차원</text>
+<rect x="1760" y="226" width="220" height="60" rx="6" fill="#fff" stroke="#8a3ffc" stroke-width="1.6"/>
+<text x="1870.0" y="253" class="t">AWS 공식 문서</text>
+<text x="1870.0" y="269" class="s">docs.aws.amazon.com 검색</text>
+<rect x="1760" y="972" width="220" height="60" rx="6" fill="#fff" stroke="#007d79" stroke-width="1.6"/>
+<text x="1870.0" y="999" class="t">이메일</text>
+<text x="1870.0" y="1015" class="s">비용 예산 · CloudWatch 알람</text>
+<rect x="1760" y="1074" width="220" height="60" rx="6" fill="#fff" stroke="#007d79" stroke-width="1.6"/>
+<text x="1870.0" y="1101" class="t">Slack</text>
+<text x="1870.0" y="1117" class="s">앱 알람 · 해결 알림</text>
+<rect x="300" y="84" width="180" height="56" rx="6" fill="#fff" stroke="#1d6fd8" stroke-width="1.6"/>
+<text x="390.0" y="109" class="t">Route 53</text>
+<text x="390.0" y="125" class="s">sjinfra.kr (가비아 위임)</text>
+<rect x="500" y="84" width="180" height="56" rx="6" fill="#fff" stroke="#1d6fd8" stroke-width="1.6"/>
+<text x="590.0" y="109" class="t">ACM</text>
+<text x="590.0" y="125" class="s">ALB HTTPS 인증서</text>
+<rect x="700" y="84" width="200" height="56" rx="6" fill="#fff" stroke="#c0263c" stroke-width="1.6"/>
+<text x="800.0" y="109" class="t">IAM</text>
+<text x="800.0" y="125" class="s">IRSA 역할 · GitHub OIDC</text>
+<rect x="920" y="84" width="180" height="56" rx="6" fill="#fff" stroke="#007d79" stroke-width="1.6"/>
+<text x="1010.0" y="109" class="t">Budgets</text>
+<text x="1010.0" y="125" class="s">50 · 80 · 100% 알림</text>
+<rect x="1120" y="84" width="180" height="56" rx="6" fill="#fff" stroke="#444c56" stroke-width="1.6"/>
+<text x="1210.0" y="109" class="t">SSM Session Manager</text>
+<text x="1210.0" y="125" class="s">노드 경유 DB 터널</text>
+<rect x="330" y="210" width="170" height="62" rx="6" fill="#fff" stroke="#8a3ffc" stroke-width="1.6"/>
+<text x="415.0" y="238" class="t">NAT Gateway</text>
+<text x="415.0" y="254" class="s">1개 (2a)</text>
+<rect x="560" y="210" width="500" height="62" rx="6" fill="#fff" stroke="#1d6fd8" stroke-width="1.6"/>
+<text x="810.0" y="238" class="t">ALB (HTTPS 443, 80은 리다이렉트)</text>
+<text x="810.0" y="254" class="s">/api → api · /grafana → Grafana · 그 외 → web</text>
+<rect x="1120" y="164" width="180" height="24" rx="6" fill="#fff" stroke="#8a3ffc" stroke-width="1.6"/>
+<text x="1210.0" y="181" class="t">인터넷 게이트웨이</text>
+<rect x="330" y="395" width="150" height="60" rx="6" fill="#fff" stroke="#1d6fd8" stroke-width="1.6"/>
+<text x="405.0" y="422" class="t">web</text>
+<text x="405.0" y="438" class="s">2개 (2a, 2c) · PDB</text>
+<rect x="510" y="395" width="190" height="60" rx="6" fill="#fff" stroke="#1d6fd8" stroke-width="1.6"/>
+<text x="605.0" y="422" class="t">api (2a)</text>
+<text x="605.0" y="438" class="s">LangGraph 튜터 · 하네스</text>
+<rect x="740" y="395" width="190" height="60" rx="6" fill="#fff" stroke="#1d6fd8" stroke-width="1.6"/>
+<text x="835.0" y="422" class="t">api (2c)</text>
+<text x="835.0" y="438" class="s">AZ 분산 · PDB</text>
+<rect x="960" y="395" width="138" height="60" rx="6" fill="#fff" stroke="#1d6fd8" stroke-width="1.6"/>
+<text x="1029.0" y="422" class="t">mcp</text>
+<text x="1029.0" y="438" class="s">학습 이력 · 1개</text>
+<rect x="330" y="552" width="150" height="74" rx="6" fill="#fff" stroke="#d9730d" stroke-width="1.6"/>
+<text x="405.0" y="578" class="t">배포 Job</text>
+<text x="405.0" y="594" class="s">migrate(배포 전)</text>
+<text x="405.0" y="610" class="s">seed(배포 후)</text>
+<rect x="510" y="552" width="190" height="74" rx="6" fill="#fff" stroke="#1d6fd8" stroke-width="1.6"/>
+<text x="605.0" y="578" class="t">review-worker</text>
+<text x="605.0" y="594" class="s">이의신청 · 차단 신고</text>
+<text x="605.0" y="610" class="s">HITL 처리</text>
+<rect x="740" y="552" width="190" height="74" rx="6" fill="#fff" stroke="#1d6fd8" stroke-width="1.6"/>
+<text x="835.0" y="578" class="t">vision-worker</text>
+<text x="835.0" y="594" class="s">시험 자리 상태</text>
+<text x="835.0" y="610" class="s">갱신</text>
+<rect x="960" y="552" width="138" height="74" rx="6" fill="#fff" stroke="#8a3ffc" stroke-width="1.6"/>
+<text x="1029.0" y="578" class="t">LiteLLM</text>
+<text x="1029.0" y="594" class="s">모델 호출 통로</text>
+<text x="1029.0" y="610" class="s">2개 (2a, 2c) · PDB</text>
+<rect x="330" y="690" width="150" height="52" rx="6" fill="#fff" stroke="#007d79" stroke-width="1.6"/>
+<text x="405.0" y="713" class="t">OTel Collector</text>
+<text x="405.0" y="729" class="s">트레이스 수신</text>
+<rect x="510" y="690" width="190" height="52" rx="6" fill="#fff" stroke="#007d79" stroke-width="1.6"/>
+<text x="605.0" y="713" class="t">Tempo</text>
+<text x="605.0" y="729" class="s">트레이스 3일</text>
+<rect x="740" y="690" width="190" height="52" rx="6" fill="#fff" stroke="#007d79" stroke-width="1.6"/>
+<text x="835.0" y="713" class="t">Grafana</text>
+<text x="835.0" y="729" class="s">대시보드 · 오류 진단</text>
+<rect x="960" y="690" width="138" height="52" rx="6" fill="#fff" stroke="#007d79" stroke-width="1.6"/>
+<text x="1029.0" y="713" class="t">Prometheus</text>
+<text x="1029.0" y="729" class="s">지표 3일</text>
+<rect x="330" y="802" width="150" height="56" rx="6" fill="#fff" stroke="#007d79" stroke-width="1.6"/>
+<text x="405.0" y="827" class="t">Fluent Bit</text>
+<text x="405.0" y="843" class="s">노드마다 1개</text>
+<rect x="510" y="802" width="190" height="56" rx="6" fill="#fff" stroke="#007d79" stroke-width="1.6"/>
+<text x="605.0" y="827" class="t">node-exporter 등</text>
+<text x="605.0" y="843" class="s">노드 · 쿠버네티스 지표</text>
+<rect x="740" y="802" width="190" height="56" rx="6" fill="#fff" stroke="#007d79" stroke-width="1.6"/>
+<text x="835.0" y="827" class="t">Alertmanager</text>
+<text x="835.0" y="843" class="s">알람 묶기</text>
+<rect x="330" y="930" width="160" height="150" rx="6" fill="#fff" stroke="#d9730d" stroke-width="1.6"/>
+<text x="410.0" y="978" class="t">Argo CD</text>
+<text x="410.0" y="994" class="s">lms_infra main을</text>
+<text x="410.0" y="1010" class="s">3분마다 확인</text>
+<text x="410.0" y="1026" class="s">자동 동기화 · 자가 복구</text>
+<text x="410.0" y="1042" class="s">모든 앱을 Helm 배포</text>
+<rect x="520" y="930" width="175" height="150" rx="6" fill="#fff" stroke="#c0263c" stroke-width="1.6"/>
+<text x="607.5" y="986" class="t">External Secrets</text>
+<text x="607.5" y="1002" class="s">Secrets Manager 값을</text>
+<text x="607.5" y="1018" class="s">쿠버네티스 Secret으로</text>
+<text x="607.5" y="1034" class="s">1시간마다 동기화</text>
+<rect x="745" y="940" width="180" height="70" rx="6" fill="#fff" stroke="#007d79" stroke-width="1.6"/>
+<text x="835.0" y="964" class="t">n8n</text>
+<text x="835.0" y="980" class="s">알람을 Slack 메시지로</text>
+<text x="835.0" y="996" class="s">변환</text>
+<rect x="955" y="930" width="139" height="45" rx="6" fill="#fff" stroke="#1d6fd8" stroke-width="1.6"/>
+<text x="1024.5" y="950" class="t">ALB Controller</text>
+<text x="1024.5" y="966" class="s">Ingress → ALB</text>
+<rect x="955" y="983" width="139" height="45" rx="6" fill="#fff" stroke="#444c56" stroke-width="1.6"/>
+<text x="1024.5" y="1002" class="t">EBS CSI</text>
+<text x="1024.5" y="1018" class="s">gp3 볼륨</text>
+<rect x="955" y="1036" width="139" height="42" rx="6" fill="#fff" stroke="#444c56" stroke-width="1.6"/>
+<text x="1024.5" y="1062" class="t">CoreDNS 등</text>
+<rect x="1150" y="480" width="156" height="110" rx="6" fill="#fff" stroke="#198038" stroke-width="1.6"/>
+<text x="1228.0" y="516" class="t">Lambda embedder</text>
+<text x="1228.0" y="532" class="s">글자 추출 · 분할</text>
+<text x="1228.0" y="548" class="s">임베딩 후 저장</text>
+<text x="1228.0" y="564" class="s">동시 실행 2</text>
+<rect x="500" y="1184" width="200" height="78" rx="6" fill="#fff" stroke="#444c56" stroke-width="1.6"/>
+<text x="600.0" y="1212" class="t">RDS PostgreSQL 18</text>
+<text x="600.0" y="1228" class="s">주 인스턴스 (2a)</text>
+<text x="600.0" y="1244" class="s">pgvector · HITL 체크포인트</text>
+<rect x="860" y="1184" width="200" height="78" rx="6" fill="#fff" stroke="#444c56" stroke-width="1.6"/>
+<text x="960.0" y="1212" class="t">RDS 대기</text>
+<text x="960.0" y="1228" class="s">보조 인스턴스 (2c)</text>
+<text x="960.0" y="1244" class="s">자동 장애조치</text>
+<rect x="1350" y="206" width="340" height="60" rx="6" fill="#fff" stroke="#8a3ffc" stroke-width="1.6"/>
+<text x="1520.0" y="233" class="t">Amazon Bedrock</text>
+<text x="1520.0" y="249" class="s">Claude Sonnet 4.6 · Haiku 4.5 · Nova Pro · Nova 2 Lite</text>
+<rect x="1350" y="325" width="162" height="67" rx="6" fill="#fff" stroke="#198038" stroke-width="1.6"/>
+<text x="1431.0" y="356" class="t">S3 content-raw</text>
+<text x="1431.0" y="372" class="s">원본 · 버전 관리</text>
+<rect x="1528" y="325" width="162" height="67" rx="6" fill="#fff" stroke="#afb8c1" stroke-width="1.6"/>
+<text x="1609.0" y="356" class="t">S3 content-processed</text>
+<text x="1609.0" y="372" class="s">미사용(예비)</text>
+<rect x="1350" y="505" width="340" height="55" rx="6" fill="#fff" stroke="#198038" stroke-width="1.6"/>
+<text x="1520.0" y="530" class="t">SQS 임베딩 대기열</text>
+<text x="1520.0" y="546" class="s">실패하면 3번까지 시도</text>
+<rect x="1350" y="592" width="340" height="50" rx="6" fill="#fff" stroke="#198038" stroke-width="1.6"/>
+<text x="1520.0" y="614" class="t">SQS DLQ</text>
+<text x="1520.0" y="630" class="s">실패한 작업 14일 보관</text>
+<rect x="1350" y="690" width="340" height="50" rx="6" fill="#fff" stroke="#d9730d" stroke-width="1.6"/>
+<text x="1520.0" y="712" class="t">S3 tfstate</text>
+<text x="1520.0" y="728" class="s">Terraform 상태 · 잠금 · 버전 관리</text>
+<rect x="1350" y="826" width="340" height="52" rx="6" fill="#fff" stroke="#007d79" stroke-width="1.6"/>
+<text x="1520.0" y="849" class="t">S3 logs-archive</text>
+<text x="1520.0" y="865" class="s">앱 로그 30일</text>
+<rect x="1350" y="900" width="340" height="60" rx="6" fill="#fff" stroke="#007d79" stroke-width="1.6"/>
+<text x="1520.0" y="927" class="t">CloudWatch</text>
+<text x="1520.0" y="943" class="s">로그 7일 · 대시보드 · 알람(ALB 5xx, RDS CPU)</text>
+<rect x="1350" y="984" width="340" height="40" rx="6" fill="#fff" stroke="#007d79" stroke-width="1.6"/>
+<text x="1520.0" y="1009" class="t">SNS</text>
+<rect x="1350" y="1116" width="340" height="52" rx="6" fill="#fff" stroke="#c0263c" stroke-width="1.6"/>
+<text x="1520.0" y="1139" class="t">Secrets Manager</text>
+<text x="1520.0" y="1155" class="s">DB · OpenAI · LiteLLM · JWT · Slack 등</text>
+<rect x="1350" y="1236" width="340" height="60" rx="6" fill="#fff" stroke="#d9730d" stroke-width="1.6"/>
+<text x="1520.0" y="1263" class="t">ECR</text>
+<text x="1520.0" y="1279" class="s">web · api · mcp · litellm · embedder / 태그 = 커밋 해시</text>
+<line x1="280" y1="1376" x2="314" y2="1376" stroke="#1d6fd8" stroke-width="4"/><text x="322" y="1381" class="l">사용자 요청</text>
+<line x1="438" y1="1376" x2="472" y2="1376" stroke="#444c56" stroke-width="4"/><text x="480" y="1381" class="l">DB</text>
+<line x1="544" y1="1376" x2="578" y2="1376" stroke="#8a3ffc" stroke-width="4"/><text x="586" y="1381" class="l">외부 AI·문서(NAT 경유)</text>
+<line x1="832" y1="1376" x2="866" y2="1376" stroke="#198038" stroke-width="4"/><text x="874" y="1381" class="l">자료 업로드·임베딩</text>
+<line x1="1042" y1="1376" x2="1076" y2="1376" stroke="#d9730d" stroke-width="4"/><text x="1084" y="1381" class="l">배포</text>
+<line x1="1148" y1="1376" x2="1182" y2="1376" stroke="#c0263c" stroke-width="4"/><text x="1190" y="1381" class="l">비밀값·권한</text>
+<line x1="1306" y1="1376" x2="1340" y2="1376" stroke="#007d79" stroke-width="4"/><text x="1348" y="1381" class="l">관측·알람</text>
+<text x="300" y="38" class="l">파드가 1개인 앱은 2a·2c 중 한 곳에 뜬다. 그림의 위치는 고정된 자리가 아니다. 번호 설명은 README에 있다.</text>
+<path d="M240 112 L300 112" fill="none" stroke="#1d6fd8" stroke-width="2"  marker-end="url(#user)"/>
+<circle cx="268" cy="112" r="11" fill="#1d6fd8"/><text x="268" y="116.5" class="n">1</text>
+<path d="M240 150 L810 150 L810 210" fill="none" stroke="#1d6fd8" stroke-width="2"  marker-end="url(#user)"/>
+<circle cx="256" cy="150" r="11" fill="#1d6fd8"/><text x="256" y="154.5" class="n">2</text>
+<path d="M590 140 L590 210" fill="none" stroke="#1d6fd8" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#user)"/>
+<path d="M600 272 L600 298 L405 298 L405 395" fill="none" stroke="#1d6fd8" stroke-width="2"  marker-end="url(#user)"/>
+<circle cx="500" cy="298" r="11" fill="#1d6fd8"/><text x="500" y="302.5" class="n">3</text>
+<path d="M640 272 L640 395" fill="none" stroke="#1d6fd8" stroke-width="2"  marker-end="url(#user)"/>
+<path d="M835 272 L835 395" fill="none" stroke="#1d6fd8" stroke-width="2"  marker-end="url(#user)"/>
+<circle cx="835" cy="350" r="11" fill="#1d6fd8"/><text x="835" y="354.5" class="n">3</text>
+<path d="M1040 272 L1040 300 L1113 300 L1113 672 L835 672 L835 690" fill="none" stroke="#1d6fd8" stroke-width="2"  marker-end="url(#user)"/>
+<circle cx="1113" cy="500" r="11" fill="#1d6fd8"/><text x="1113" y="504.5" class="n">4</text>
+<path d="M655 552 L655 522 L1050 522 L1050 455" fill="none" stroke="#1d6fd8" stroke-width="2"  marker-end="url(#user)"/>
+<circle cx="985" cy="522" r="11" fill="#1d6fd8"/><text x="985" y="526.5" class="n">5</text>
+<path d="M690 455 L690 505 L945 505" fill="none" stroke="#8a3ffc" stroke-width="2"  />
+<path d="M930 440 L945 440 L945 575 L960 575" fill="none" stroke="#8a3ffc" stroke-width="2"  marker-end="url(#ext)"/>
+<circle cx="945" cy="545" r="11" fill="#8a3ffc"/><text x="945" y="549.5" class="n">25</text>
+<path d="M680 626 L680 634 L1030 634 L1030 626" fill="none" stroke="#8a3ffc" stroke-width="2"  marker-end="url(#ext)"/>
+<path d="M605 455 L605 484 L718 484" fill="none" stroke="#444c56" stroke-width="2"  />
+<path d="M790 455 L790 484 L718 484" fill="none" stroke="#444c56" stroke-width="2"  />
+<path d="M1000 455 L1000 484 L790 484" fill="none" stroke="#444c56" stroke-width="2"  />
+<path d="M405 552 L405 484 L605 484" fill="none" stroke="#444c56" stroke-width="2"  />
+<path d="M700 590 L718 590" fill="none" stroke="#444c56" stroke-width="2"  />
+<path d="M740 590 L718 590" fill="none" stroke="#444c56" stroke-width="2"  />
+<path d="M740 730 L718 730" fill="none" stroke="#444c56" stroke-width="2"  />
+<path d="M718 484 L718 1206 L700 1206" fill="none" stroke="#444c56" stroke-width="2"  marker-end="url(#db)"/>
+<circle cx="718" cy="1040" r="11" fill="#444c56"/><text x="718" y="1044.5" class="n">6</text>
+<path d="M700 1240 L860 1240" fill="none" stroke="#444c56" stroke-width="2"  marker-end="url(#db)"/>
+<circle cx="780" cy="1240" r="11" fill="#444c56"/><text x="780" y="1244.5" class="n">7</text>
+<path d="M450 336 L450 272" fill="none" stroke="#8a3ffc" stroke-width="2"  marker-end="url(#ext)"/>
+<circle cx="450" cy="318" r="11" fill="#8a3ffc"/><text x="450" y="322.5" class="n">8</text>
+<path d="M415 210 L415 176 L1120 176" fill="none" stroke="#8a3ffc" stroke-width="2"  marker-end="url(#ext)"/>
+<path d="M1300 176 L1760 176" fill="none" stroke="#8a3ffc" stroke-width="2"  marker-end="url(#ext)"/>
+<circle cx="1420" cy="176" r="11" fill="#8a3ffc"/><text x="1420" y="180.5" class="n">8</text>
+<path d="M1520 176 L1520 206" fill="none" stroke="#8a3ffc" stroke-width="2"  marker-end="url(#ext)"/>
+<path d="M1742 176 L1742 256 L1760 256" fill="none" stroke="#8a3ffc" stroke-width="2"  marker-end="url(#ext)"/>
+<path d="M930 412 L945 412 L945 346 L1350 346" fill="none" stroke="#198038" stroke-width="2"  marker-end="url(#doc)"/>
+<circle cx="1230" cy="346" r="11" fill="#198038"/><text x="1230" y="350.5" class="n">9</text>
+<path d="M1430 392 L1430 505" fill="none" stroke="#198038" stroke-width="2"  marker-end="url(#doc)"/>
+<circle cx="1430" cy="450" r="11" fill="#198038"/><text x="1430" y="454.5" class="n">10</text>
+<path d="M1350 534 L1306 534" fill="none" stroke="#198038" stroke-width="2"  marker-end="url(#doc)"/>
+<circle cx="1329" cy="534" r="11" fill="#198038"/><text x="1329" y="538.5" class="n">11</text>
+<path d="M1520 560 L1520 592" fill="none" stroke="#198038" stroke-width="2"  marker-end="url(#doc)"/>
+<path d="M1230 590 L1230 1159 L718 1159" fill="none" stroke="#198038" stroke-width="2"  />
+<circle cx="1230" cy="680" r="11" fill="#198038"/><text x="1230" y="684.5" class="n">12</text>
+<path d="M130 700 L130 760" fill="none" stroke="#d9730d" stroke-width="2"  marker-end="url(#dep)"/>
+<path d="M240 1030 L255 1030 L255 1334 L1520 1334 L1520 1296" fill="none" stroke="#d9730d" stroke-width="2"  marker-end="url(#dep)"/>
+<circle cx="255" cy="1110" r="11" fill="#d9730d"/><text x="255" y="1114.5" class="n">13</text>
+<path d="M330 985 L240 985" fill="none" stroke="#d9730d" stroke-width="2"  marker-end="url(#dep)"/>
+<circle cx="281" cy="985" r="11" fill="#d9730d"/><text x="281" y="989.5" class="n">14</text>
+<path d="M1350 1262 L1338 1262 L1338 1088 L1122 1088" fill="none" stroke="#d9730d" stroke-width="2"  marker-end="url(#dep)"/>
+<circle cx="1180" cy="1088" r="11" fill="#d9730d"/><text x="1180" y="1092.5" class="n">15</text>
+<path d="M240 1300 L270 1300" fill="none" stroke="#d9730d" stroke-width="2"  marker-end="url(#dep)"/>
+<path d="M1350 1138 L608 1138 L608 1080" fill="none" stroke="#c0263c" stroke-width="2"  marker-end="url(#sec)"/>
+<circle cx="1080" cy="1138" r="11" fill="#c0263c"/><text x="1080" y="1142.5" class="n">16</text>
+<path d="M530 455 L530 537 L495 537 L495 674 L420 674 L420 690" fill="none" stroke="#007d79" stroke-width="2"  marker-end="url(#obs)"/>
+<circle cx="495" cy="606" r="11" fill="#007d79"/><text x="495" y="610.5" class="n">17</text>
+<path d="M480 716 L510 716" fill="none" stroke="#007d79" stroke-width="2"  marker-end="url(#obs)"/>
+<path d="M740 710 L700 710" fill="none" stroke="#007d79" stroke-width="2"  marker-end="url(#obs)"/>
+<path d="M930 716 L960 716" fill="none" stroke="#007d79" stroke-width="2"  marker-end="url(#obs)"/>
+<path d="M1080 690 L1080 642" fill="none" stroke="#007d79" stroke-width="2"  marker-end="url(#obs)"/>
+<path d="M1000 742 L1000 786 L620 786 L620 802" fill="none" stroke="#007d79" stroke-width="2"  marker-end="url(#obs)"/>
+<circle cx="790" cy="786" r="11" fill="#007d79"/><text x="790" y="790.5" class="n">18</text>
+<path d="M1040 742 L1040 772 L870 772 L870 802" fill="none" stroke="#007d79" stroke-width="2"  marker-end="url(#obs)"/>
+<circle cx="955" cy="772" r="11" fill="#007d79"/><text x="955" y="776.5" class="n">19</text>
+<path d="M835 858 L835 940" fill="none" stroke="#007d79" stroke-width="2"  marker-end="url(#obs)"/>
+<circle cx="835" cy="915" r="11" fill="#007d79"/><text x="835" y="919.5" class="n">19</text>
+<path d="M835 1010 L835 1106 L1748 1106 L1760 1106" fill="none" stroke="#007d79" stroke-width="2"  marker-end="url(#obs)"/>
+<circle cx="1530" cy="1106" r="11" fill="#007d79"/><text x="1530" y="1110.5" class="n">20</text>
+<path d="M900 742 L900 757 L1339 757 L1339 918 L1350 918" fill="none" stroke="#007d79" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#obs)"/>
+<path d="M405 858 L405 889 L1328 889 L1328 942 L1350 942" fill="none" stroke="#007d79" stroke-width="2"  marker-end="url(#obs)"/>
+<circle cx="1180" cy="889" r="11" fill="#007d79"/><text x="1180" y="893.5" class="n">21</text>
+<path d="M1328 889 L1328 852 L1350 852" fill="none" stroke="#007d79" stroke-width="2"  marker-end="url(#obs)"/>
+<path d="M1520 960 L1520 984" fill="none" stroke="#007d79" stroke-width="2"  marker-end="url(#obs)"/>
+<path d="M1690 1004 L1760 1004" fill="none" stroke="#007d79" stroke-width="2"  marker-end="url(#obs)"/>
+<circle cx="1712" cy="1004" r="11" fill="#007d79"/><text x="1712" y="1008.5" class="n">22</text>
+<path d="M1010 84 L1010 74 L1734 74 L1734 988 L1760 988" fill="none" stroke="#007d79" stroke-width="2"  marker-end="url(#obs)"/>
+<circle cx="1734" cy="620" r="11" fill="#007d79"/><text x="1734" y="624.5" class="n">23</text>
+<path d="M240 1222 L500 1222" fill="none" stroke="#444c56" stroke-width="2"  marker-end="url(#db)"/>
+<circle cx="281" cy="1222" r="11" fill="#444c56"/><text x="281" y="1226.5" class="n">24</text></svg>
