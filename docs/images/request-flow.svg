@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 790" width="1200" height="790" font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif"><title>요청 흐름</title><defs><marker id="user" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1d6fd8"/></marker><marker id="ext" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8a3ffc"/></marker><marker id="doc" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#198038"/></marker><marker id="dep" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#d9730d"/></marker><marker id="obs" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#007d79"/></marker><marker id="sec" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#c0263c"/></marker><marker id="db" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#444c56"/></marker></defs><style>.t{font-size:18px;font-weight:700;text-anchor:middle;fill:#1f2328}.s{font-size:14px;text-anchor:middle;fill:#57606a}.g{font-size:16px;font-weight:700}.b{font-size:13px;font-weight:700;text-anchor:middle}.h{font-size:22px;font-weight:700;fill:#1f2328}.num{font-size:16px;font-weight:700;text-anchor:middle;fill:#fff}</style><rect width="1200" height="790" rx="14" fill="#fff"/><rect x="16" y="16" width="1168" height="340" rx="12" fill="#fbfcfe" stroke="#d0d7de" stroke-width="1.5"/>
+<text x="36" y="52" class="h">튜터에게 질문</text>
+<rect x="36" y="78" width="168" height="248" rx="10" fill="#fff" stroke="#1d6fd8" stroke-width="1.8"/>
+<path d="M46 78H194A10 10 0 0 1 204 88V112H36V88A10 10 0 0 1 46 78z" fill="#1d6fd8"/>
+<text x="120.0" y="101" class="num">1. 수강생</text>
+<text x="120.0" y="144" class="t">질문</text>
+<text x="120.0" y="172" class="s">HTTPS → ALB</text>
+<text x="120.0" y="192" class="s">/api → api 파드</text>
+<rect x="228" y="78" width="168" height="248" rx="10" fill="#fff" stroke="#1d6fd8" stroke-width="1.8"/>
+<path d="M238 78H386A10 10 0 0 1 396 88V112H228V88A10 10 0 0 1 238 78z" fill="#1d6fd8"/>
+<text x="312.0" y="101" class="num">2. api</text>
+<text x="312.0" y="144" class="t">입력 검사</text>
+<text x="312.0" y="172" class="s">하네스 규칙과</text>
+<text x="312.0" y="192" class="s">AI 판정으로</text>
+<text x="312.0" y="212" class="s">위험한 질문 차단</text>
+<rect x="240" y="286" width="144" height="25" rx="12.5" fill="#f4edff" stroke="#8a3ffc"/>
+<text x="312.0" y="303" class="b" style="fill:#8a3ffc;">LiteLLM → Bedrock</text>
+<rect x="420" y="78" width="168" height="248" rx="10" fill="#fff" stroke="#1d6fd8" stroke-width="1.8"/>
+<path d="M430 78H578A10 10 0 0 1 588 88V112H420V88A10 10 0 0 1 430 78z" fill="#1d6fd8"/>
+<text x="504.0" y="101" class="num">3. api</text>
+<text x="504.0" y="144" class="t">계획</text>
+<text x="504.0" y="172" class="s">질문을 검색할</text>
+<text x="504.0" y="192" class="s">작업으로 정리</text>
+<rect x="432" y="286" width="144" height="25" rx="12.5" fill="#f4edff" stroke="#8a3ffc"/>
+<text x="504.0" y="303" class="b" style="fill:#8a3ffc;">LiteLLM → Bedrock</text>
+<rect x="612" y="78" width="168" height="248" rx="10" fill="#fff" stroke="#1d6fd8" stroke-width="1.8"/>
+<path d="M622 78H770A10 10 0 0 1 780 88V112H612V88A10 10 0 0 1 622 78z" fill="#1d6fd8"/>
+<text x="696.0" y="101" class="num">4. api</text>
+<text x="696.0" y="144" class="t">검색 · 재정렬</text>
+<text x="696.0" y="172" class="s">완료한 단원의 자료,</text>
+<text x="696.0" y="192" class="s">필요하면 AWS 문서</text>
+<rect x="624" y="226" width="144" height="25" rx="12.5" fill="#f4edff" stroke="#8a3ffc"/>
+<text x="696.0" y="243" class="b" style="fill:#8a3ffc;">OpenAI 임베딩</text>
+<rect x="624" y="256" width="144" height="25" rx="12.5" fill="#f1f3f5" stroke="#444c56"/>
+<text x="696.0" y="273" class="b" style="fill:#444c56;">RDS pgvector</text>
+<rect x="624" y="286" width="144" height="25" rx="12.5" fill="#f4edff" stroke="#8a3ffc"/>
+<text x="696.0" y="303" class="b" style="fill:#8a3ffc;">LiteLLM → Bedrock</text>
+<rect x="804" y="78" width="168" height="248" rx="10" fill="#fff" stroke="#1d6fd8" stroke-width="1.8"/>
+<path d="M814 78H962A10 10 0 0 1 972 88V112H804V88A10 10 0 0 1 814 78z" fill="#1d6fd8"/>
+<text x="888.0" y="101" class="num">5. api</text>
+<text x="888.0" y="144" class="t">답변 작성</text>
+<text x="888.0" y="172" class="s">찾은 근거로만 작성</text>
+<text x="888.0" y="192" class="s">없으면 없다고 안내</text>
+<rect x="816" y="286" width="144" height="25" rx="12.5" fill="#f4edff" stroke="#8a3ffc"/>
+<text x="888.0" y="303" class="b" style="fill:#8a3ffc;">LiteLLM → Bedrock</text>
+<rect x="996" y="78" width="168" height="248" rx="10" fill="#fff" stroke="#1d6fd8" stroke-width="1.8"/>
+<path d="M1006 78H1154A10 10 0 0 1 1164 88V112H996V88A10 10 0 0 1 1006 78z" fill="#1d6fd8"/>
+<text x="1080.0" y="101" class="num">6. api</text>
+<text x="1080.0" y="144" class="t">출력 검사 · 저장</text>
+<text x="1080.0" y="172" class="s">검사한 뒤 답변과</text>
+<text x="1080.0" y="192" class="s">근거를 화면에 표시</text>
+<text x="1080.0" y="212" class="s">대화, 토큰, 비용 저장</text>
+<rect x="1008" y="286" width="144" height="25" rx="12.5" fill="#f1f3f5" stroke="#444c56"/>
+<text x="1080.0" y="303" class="b" style="fill:#444c56;">RDS</text>
+<rect x="16" y="376" width="1168" height="340" rx="12" fill="#fbfcfe" stroke="#d0d7de" stroke-width="1.5"/>
+<text x="36" y="412" class="h">이의신청 (사람이 결정하는 HITL)</text>
+<rect x="36" y="438" width="168" height="248" rx="10" fill="#fff" stroke="#1d6fd8" stroke-width="1.8"/>
+<path d="M46 438H194A10 10 0 0 1 204 448V472H36V448A10 10 0 0 1 46 438z" fill="#1d6fd8"/>
+<text x="120.0" y="461" class="num">1. 수강생</text>
+<text x="120.0" y="504" class="t">이의신청</text>
+<text x="120.0" y="532" class="s">api가 작업으로</text>
+<text x="120.0" y="552" class="s">등록</text>
+<rect x="48" y="646" width="144" height="25" rx="12.5" fill="#f1f3f5" stroke="#444c56"/>
+<text x="120.0" y="663" class="b" style="fill:#444c56;">RDS</text>
+<rect x="228" y="438" width="168" height="248" rx="10" fill="#fff" stroke="#1d6fd8" stroke-width="1.8"/>
+<path d="M238 438H386A10 10 0 0 1 396 448V472H228V448A10 10 0 0 1 238 438z" fill="#1d6fd8"/>
+<text x="312.0" y="461" class="num">2. review-worker</text>
+<text x="312.0" y="504" class="t">AI 재평가</text>
+<text x="312.0" y="532" class="s">답안을 다시 보고</text>
+<text x="312.0" y="552" class="s">점수를 제안</text>
+<rect x="240" y="616" width="144" height="25" rx="12.5" fill="#eaf2fd" stroke="#1d6fd8"/>
+<text x="312.0" y="633" class="b" style="fill:#1d6fd8;">mcp</text>
+<rect x="240" y="646" width="144" height="25" rx="12.5" fill="#f4edff" stroke="#8a3ffc"/>
+<text x="312.0" y="663" class="b" style="fill:#8a3ffc;">LiteLLM → Bedrock</text>
+<rect x="420" y="438" width="168" height="248" rx="10" fill="#fff" stroke="#d9730d" stroke-width="1.8"/>
+<path d="M430 438H578A10 10 0 0 1 588 448V472H420V448A10 10 0 0 1 430 438z" fill="#d9730d"/>
+<text x="504.0" y="461" class="num">3. review-worker</text>
+<text x="504.0" y="504" class="t">멈추고 대기</text>
+<text x="504.0" y="532" class="s">진행 상태를 저장</text>
+<text x="504.0" y="552" class="s">AI가 점수를</text>
+<text x="504.0" y="572" class="s">바꾸지 않는다</text>
+<rect x="432" y="646" width="144" height="25" rx="12.5" fill="#f1f3f5" stroke="#444c56"/>
+<text x="504.0" y="663" class="b" style="fill:#444c56;">RDS 체크포인트</text>
+<rect x="612" y="438" width="168" height="248" rx="10" fill="#fff" stroke="#d9730d" stroke-width="1.8"/>
+<path d="M622 438H770A10 10 0 0 1 780 448V472H612V448A10 10 0 0 1 622 438z" fill="#d9730d"/>
+<text x="696.0" y="461" class="num">4. 강사</text>
+<text x="696.0" y="504" class="t">승인 또는 거절</text>
+<text x="696.0" y="532" class="s">제안과 답안을 보고</text>
+<text x="696.0" y="552" class="s">점수를 결정</text>
+<rect x="624" y="646" width="144" height="25" rx="12.5" fill="#f1f3f5" stroke="#444c56"/>
+<text x="696.0" y="663" class="b" style="fill:#444c56;">RDS</text>
+<rect x="804" y="438" width="168" height="248" rx="10" fill="#fff" stroke="#1d6fd8" stroke-width="1.8"/>
+<path d="M814 438H962A10 10 0 0 1 972 448V472H804V448A10 10 0 0 1 814 438z" fill="#1d6fd8"/>
+<text x="888.0" y="461" class="num">5. review-worker</text>
+<text x="888.0" y="504" class="t">이어서 처리</text>
+<text x="888.0" y="532" class="s">같은 thread_id로</text>
+<text x="888.0" y="552" class="s">멈춘 곳부터 재개</text>
+<rect x="816" y="646" width="144" height="25" rx="12.5" fill="#f1f3f5" stroke="#444c56"/>
+<text x="888.0" y="663" class="b" style="fill:#444c56;">RDS 체크포인트</text>
+<rect x="996" y="438" width="168" height="248" rx="10" fill="#fff" stroke="#1d6fd8" stroke-width="1.8"/>
+<path d="M1006 438H1154A10 10 0 0 1 1164 448V472H996V448A10 10 0 0 1 1006 438z" fill="#1d6fd8"/>
+<text x="1080.0" y="461" class="num">6. review-worker</text>
+<text x="1080.0" y="504" class="t">성적 정정</text>
+<text x="1080.0" y="532" class="s">정정 승인일 때만</text>
+<text x="1080.0" y="552" class="s">한 번 반영</text>
+<rect x="1008" y="616" width="144" height="25" rx="12.5" fill="#eaf2fd" stroke="#1d6fd8"/>
+<text x="1080.0" y="633" class="b" style="fill:#1d6fd8;">mcp</text>
+<rect x="1008" y="646" width="144" height="25" rx="12.5" fill="#f1f3f5" stroke="#444c56"/>
+<text x="1080.0" y="663" class="b" style="fill:#444c56;">RDS</text>
+<rect x="420" y="736" width="552" height="36" rx="18" fill="#fdf1e7" stroke="#d9730d" stroke-width="1.5"/>
+<text x="696" y="759" class="b" style="fill:#d9730d;">3~5번 사이에 파드가 모두 바뀌어도 이어진다 (장애 테스트로 확인)</text>
+<path d="M504 682V736M696 682V736M888 682V736" stroke="#d9730d" stroke-width="1.6" stroke-dasharray="4 4"/>
+<path d="M205 207 L227 207" fill="none" stroke="#444c56" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#db)"/>
+<path d="M397 207 L419 207" fill="none" stroke="#444c56" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#db)"/>
+<path d="M589 207 L611 207" fill="none" stroke="#444c56" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#db)"/>
+<path d="M781 207 L803 207" fill="none" stroke="#444c56" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#db)"/>
+<path d="M973 207 L995 207" fill="none" stroke="#444c56" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#db)"/>
+<path d="M205 567 L227 567" fill="none" stroke="#444c56" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#db)"/>
+<path d="M397 567 L419 567" fill="none" stroke="#444c56" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#db)"/>
+<path d="M589 567 L611 567" fill="none" stroke="#444c56" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#db)"/>
+<path d="M781 567 L803 567" fill="none" stroke="#444c56" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#db)"/>
+<path d="M973 567 L995 567" fill="none" stroke="#444c56" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#db)"/></svg>

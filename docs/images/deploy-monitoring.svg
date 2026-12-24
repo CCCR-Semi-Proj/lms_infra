@@ -1,0 +1,135 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900" font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif"><title>배포와 모니터링</title><defs><marker id="user" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1d6fd8"/></marker><marker id="ext" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8a3ffc"/></marker><marker id="doc" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#198038"/></marker><marker id="dep" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#d9730d"/></marker><marker id="obs" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#007d79"/></marker><marker id="sec" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#c0263c"/></marker><marker id="db" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#444c56"/></marker></defs><style>.t{font-size:18px;font-weight:700;text-anchor:middle;fill:#1f2328}.s{font-size:14px;text-anchor:middle;fill:#57606a}.g{font-size:16px;font-weight:700}.b{font-size:13px;font-weight:700;text-anchor:middle}.h{font-size:22px;font-weight:700;fill:#1f2328}.num{font-size:16px;font-weight:700;text-anchor:middle;fill:#fff}</style><rect width="1200" height="900" rx="14" fill="#fff"/><rect x="16" y="16" width="1168" height="340" rx="12" fill="#fffaf5" stroke="#f0c9a4" stroke-width="1.5"/>
+<text x="36" y="52" class="h">배포</text>
+<rect x="40" y="176" width="140" height="70" rx="10" fill="#fff" stroke="#d9730d" stroke-width="1.8"/>
+<path d="M50 176.9H170A9.1 9.1 0 0 1 179.1 186V183H40.9V186A9.1 9.1 0 0 1 50 176.9z" fill="#d9730d"/>
+<text x="110.0" y="210" class="t">개발자</text>
+<text x="110.0" y="230" class="s">PR 머지</text>
+<rect x="250" y="166" width="180" height="90" rx="10" fill="#fff" stroke="#d9730d" stroke-width="1.8"/>
+<path d="M260 166.9H420A9.1 9.1 0 0 1 429.1 176V173H250.9V176A9.1 9.1 0 0 1 260 166.9z" fill="#d9730d"/>
+<text x="340.0" y="200" class="t">GitHub Actions</text>
+<text x="340.0" y="220" class="s">테스트 → 이미지 빌드</text>
+<text x="340.0" y="240" class="s">OIDC, 장기 키 없음</text>
+<rect x="540" y="76" width="190" height="70" rx="10" fill="#fff" stroke="#d9730d" stroke-width="1.8"/>
+<path d="M550 76.9H720A9.1 9.1 0 0 1 729.1 86V83H540.9V86A9.1 9.1 0 0 1 550 76.9z" fill="#d9730d"/>
+<text x="635.0" y="110" class="t">ECR</text>
+<text x="635.0" y="130" class="s">커밋 해시 태그</text>
+<rect x="540" y="176" width="190" height="70" rx="10" fill="#fff" stroke="#d9730d" stroke-width="1.8"/>
+<path d="M550 176.9H720A9.1 9.1 0 0 1 729.1 186V183H540.9V186A9.1 9.1 0 0 1 550 176.9z" fill="#d9730d"/>
+<text x="635.0" y="210" class="t">lms_infra (Git)</text>
+<text x="635.0" y="230" class="s">values의 이미지 태그</text>
+<rect x="540" y="276" width="190" height="64" rx="10" fill="#fff" stroke="#198038" stroke-width="1.8"/>
+<path d="M550 276.9H720A9.1 9.1 0 0 1 729.1 286V283H540.9V286A9.1 9.1 0 0 1 550 276.9z" fill="#198038"/>
+<text x="635.0" y="307" class="t">Lambda</text>
+<text x="635.0" y="327" class="s">임베딩 함수</text>
+<rect x="820" y="176" width="140" height="70" rx="10" fill="#fff" stroke="#d9730d" stroke-width="1.8"/>
+<path d="M830 176.9H950A9.1 9.1 0 0 1 959.1 186V183H820.9V186A9.1 9.1 0 0 1 830 176.9z" fill="#d9730d"/>
+<text x="890.0" y="210" class="t">Argo CD</text>
+<text x="890.0" y="230" class="s">자동 동기화</text>
+<rect x="1020" y="146" width="144" height="130" rx="10" fill="#fff" stroke="#1d6fd8" stroke-width="1.8"/>
+<path d="M1030 146.9H1154A9.1 9.1 0 0 1 1163.1 156V153H1020.9V156A9.1 9.1 0 0 1 1030 146.9z" fill="#1d6fd8"/>
+<text x="1092.0" y="200" class="t">lms 앱</text>
+<text x="1092.0" y="220" class="s">migrate</text>
+<text x="1092.0" y="240" class="s">→ 앱 → seed</text>
+<text x="990" y="312" class="s" style="text-anchor:middle">직접 바꾼 설정은 Argo CD가 Git 상태로 되돌린다</text>
+<rect x="16" y="376" width="1168" height="508" rx="12" fill="#f6fbfb" stroke="#a3d3d0" stroke-width="1.5"/>
+<text x="36" y="412" class="h">모니터링과 알람</text>
+<rect x="40" y="436" width="130" height="334" rx="10" fill="#fff" stroke="#1d6fd8" stroke-width="1.8"/>
+<path d="M50 436.9H160A9.1 9.1 0 0 1 169.1 446V443H40.9V446A9.1 9.1 0 0 1 50 436.9z" fill="#1d6fd8"/>
+<text x="105.0" y="592" class="t">lms 앱</text>
+<text x="105.0" y="612" class="s">api · web</text>
+<text x="105.0" y="632" class="s">워커 등</text>
+<rect x="40" y="800" width="130" height="66" rx="10" fill="#fff" stroke="#444c56" stroke-width="1.8"/>
+<path d="M50 800.9H160A9.1 9.1 0 0 1 169.1 810V807H40.9V810A9.1 9.1 0 0 1 50 800.9z" fill="#444c56"/>
+<text x="105.0" y="832" class="t">ALB · RDS</text>
+<text x="105.0" y="852" class="s">AWS 리소스</text>
+<rect x="270" y="436" width="180" height="66" rx="10" fill="#fff" stroke="#007d79" stroke-width="1.8"/>
+<path d="M280 436.9H440A9.1 9.1 0 0 1 449.1 446V443H270.9V446A9.1 9.1 0 0 1 280 436.9z" fill="#007d79"/>
+<text x="360.0" y="468" class="t">OTel Collector</text>
+<text x="360.0" y="488" class="s">트레이스 수집</text>
+<rect x="540" y="436" width="180" height="66" rx="10" fill="#fff" stroke="#007d79" stroke-width="1.8"/>
+<path d="M550 436.9H710A9.1 9.1 0 0 1 719.1 446V443H540.9V446A9.1 9.1 0 0 1 550 436.9z" fill="#007d79"/>
+<text x="630.0" y="468" class="t">Tempo</text>
+<text x="630.0" y="488" class="s">3일 보관</text>
+<rect x="270" y="532" width="180" height="66" rx="10" fill="#fff" stroke="#007d79" stroke-width="1.8"/>
+<path d="M280 532.9H440A9.1 9.1 0 0 1 449.1 542V539H270.9V542A9.1 9.1 0 0 1 280 532.9z" fill="#007d79"/>
+<text x="360.0" y="564" class="t">Prometheus</text>
+<text x="360.0" y="584" class="s">지표 3일 보관</text>
+<rect x="540" y="618" width="180" height="66" rx="10" fill="#fff" stroke="#007d79" stroke-width="1.8"/>
+<path d="M550 618.9H710A9.1 9.1 0 0 1 719.1 628V625H540.9V628A9.1 9.1 0 0 1 550 618.9z" fill="#007d79"/>
+<text x="630.0" y="650" class="t">Alertmanager</text>
+<text x="630.0" y="670" class="s">알람 묶기</text>
+<rect x="790" y="618" width="140" height="66" rx="10" fill="#fff" stroke="#007d79" stroke-width="1.8"/>
+<path d="M800 618.9H920A9.1 9.1 0 0 1 929.1 628V625H790.9V628A9.1 9.1 0 0 1 800 618.9z" fill="#007d79"/>
+<text x="860.0" y="650" class="t">n8n</text>
+<text x="860.0" y="670" class="s">메시지로 변환</text>
+<rect x="270" y="704" width="180" height="66" rx="10" fill="#fff" stroke="#007d79" stroke-width="1.8"/>
+<path d="M280 704.9H440A9.1 9.1 0 0 1 449.1 714V711H270.9V714A9.1 9.1 0 0 1 280 704.9z" fill="#007d79"/>
+<text x="360.0" y="736" class="t">Fluent Bit</text>
+<text x="360.0" y="756" class="s">노드마다 1개</text>
+<rect x="540" y="704" width="390" height="66" rx="10" fill="#fff" stroke="#007d79" stroke-width="1.8"/>
+<path d="M550 704.9H920A9.1 9.1 0 0 1 929.1 714V711H540.9V714A9.1 9.1 0 0 1 550 704.9z" fill="#007d79"/>
+<text x="735.0" y="736" class="t">로그 보관</text>
+<text x="735.0" y="756" class="s">CloudWatch Logs 7일 · S3 30일</text>
+<rect x="270" y="800" width="180" height="66" rx="10" fill="#fff" stroke="#007d79" stroke-width="1.8"/>
+<path d="M280 800.9H440A9.1 9.1 0 0 1 449.1 810V807H270.9V810A9.1 9.1 0 0 1 280 800.9z" fill="#007d79"/>
+<text x="360.0" y="832" class="t">CloudWatch</text>
+<text x="360.0" y="852" class="s">지표와 알람</text>
+<rect x="790" y="800" width="140" height="66" rx="10" fill="#fff" stroke="#007d79" stroke-width="1.8"/>
+<path d="M800 800.9H920A9.1 9.1 0 0 1 929.1 810V807H790.9V810A9.1 9.1 0 0 1 800 800.9z" fill="#007d79"/>
+<text x="860.0" y="842" class="t">SNS</text>
+<rect x="1010" y="436" width="150" height="162" rx="10" fill="#fff" stroke="#007d79" stroke-width="1.8"/>
+<path d="M1020 436.9H1150A9.1 9.1 0 0 1 1159.1 446V443H1010.9V446A9.1 9.1 0 0 1 1020 436.9z" fill="#007d79"/>
+<text x="1085.0" y="496" class="t">Grafana</text>
+<text x="1085.0" y="516" class="s">서비스 상태</text>
+<text x="1085.0" y="536" class="s">오류 진단</text>
+<text x="1085.0" y="556" class="s">트레이스 조회</text>
+<rect x="1010" y="618" width="150" height="66" rx="10" fill="#fff" stroke="#c0263c" stroke-width="1.8"/>
+<path d="M1020 618.9H1150A9.1 9.1 0 0 1 1159.1 628V625H1010.9V628A9.1 9.1 0 0 1 1020 618.9z" fill="#c0263c"/>
+<text x="1085.0" y="650" class="t">Slack</text>
+<text x="1085.0" y="670" class="s">발생 · 해결</text>
+<rect x="1010" y="800" width="150" height="66" rx="10" fill="#fff" stroke="#c0263c" stroke-width="1.8"/>
+<path d="M1020 800.9H1150A9.1 9.1 0 0 1 1159.1 810V807H1010.9V810A9.1 9.1 0 0 1 1020 800.9z" fill="#c0263c"/>
+<text x="1085.0" y="832" class="t">이메일</text>
+<text x="1085.0" y="852" class="s">발생 · 해결</text>
+<path d="M180 211 L250 211" fill="none" stroke="#d9730d" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#dep)"/>
+<path d="M430 190 L485 190 L485 111 L540 111" fill="none" stroke="#d9730d" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#dep)"/>
+<rect x="458" y="130" width="55" height="24" rx="12" fill="#fdf1e7" stroke="#d9730d" stroke-width="1"/>
+<text x="485" y="147" class="b" style="fill:#d9730d;">이미지</text>
+<path d="M430 211 L540 211" fill="none" stroke="#d9730d" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#dep)"/>
+<rect x="464" y="199" width="42" height="24" rx="12" fill="#fdf1e7" stroke="#d9730d" stroke-width="1"/>
+<text x="485" y="216" class="b" style="fill:#d9730d;">태그</text>
+<path d="M430 232 L485 232 L485 308 L540 308" fill="none" stroke="#d9730d" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#dep)"/>
+<rect x="464" y="266" width="42" height="24" rx="12" fill="#fdf1e7" stroke="#d9730d" stroke-width="1"/>
+<text x="485" y="283" class="b" style="fill:#d9730d;">갱신</text>
+<path d="M820 211 L730 211" fill="none" stroke="#d9730d" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#dep)"/>
+<text x="775" y="198" class="b" style="fill:#d9730d;text-anchor:middle">3분마다</text>
+<path d="M960 211 L1020 211" fill="none" stroke="#d9730d" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#dep)"/>
+<path d="M730 111 L1092 111 L1092 146" fill="none" stroke="#d9730d" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#dep)"/>
+<rect x="826" y="99" width="148" height="24" rx="12" fill="#fdf1e7" stroke="#d9730d" stroke-width="1"/>
+<text x="900" y="116" class="b" style="fill:#d9730d;">노드가 이미지를 받음</text>
+<path d="M170 469 L270 469" fill="none" stroke="#007d79" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#obs)"/>
+<rect x="184" y="457" width="68" height="24" rx="12" fill="#e5f5f4" stroke="#007d79" stroke-width="1"/>
+<text x="218" y="474" class="b" style="fill:#007d79;">트레이스</text>
+<path d="M450 469 L540 469" fill="none" stroke="#007d79" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#obs)"/>
+<path d="M720 469 L1010 469" fill="none" stroke="#007d79" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#obs)"/>
+<path d="M170 565 L270 565" fill="none" stroke="#007d79" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#obs)"/>
+<rect x="197" y="553" width="42" height="24" rx="12" fill="#e5f5f4" stroke="#007d79" stroke-width="1"/>
+<text x="218" y="570" class="b" style="fill:#007d79;">지표</text>
+<path d="M450 565 L1010 565" fill="none" stroke="#007d79" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#obs)"/>
+<path d="M360 598 L360 651 L540 651" fill="none" stroke="#c0263c" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#sec)"/>
+<rect x="412" y="639" width="76" height="24" rx="12" fill="#fdecee" stroke="#c0263c" stroke-width="1"/>
+<text x="450" y="656" class="b" style="fill:#c0263c;">이상 발생</text>
+<path d="M720 651 L790 651" fill="none" stroke="#c0263c" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#sec)"/>
+<path d="M930 651 L1010 651" fill="none" stroke="#c0263c" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#sec)"/>
+<path d="M170 737 L270 737" fill="none" stroke="#007d79" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#obs)"/>
+<rect x="197" y="725" width="42" height="24" rx="12" fill="#e5f5f4" stroke="#007d79" stroke-width="1"/>
+<text x="218" y="742" class="b" style="fill:#007d79;">로그</text>
+<path d="M450 737 L540 737" fill="none" stroke="#007d79" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#obs)"/>
+<path d="M170 833 L270 833" fill="none" stroke="#007d79" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#obs)"/>
+<rect x="197" y="821" width="42" height="24" rx="12" fill="#e5f5f4" stroke="#007d79" stroke-width="1"/>
+<text x="218" y="838" class="b" style="fill:#007d79;">지표</text>
+<path d="M450 833 L790 833" fill="none" stroke="#c0263c" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#sec)"/>
+<rect x="547" y="821" width="145" height="24" rx="12" fill="#fdecee" stroke="#c0263c" stroke-width="1"/>
+<text x="620" y="838" class="b" style="fill:#c0263c;">ALB 5xx · RDS CPU</text>
+<path d="M930 833 L1010 833" fill="none" stroke="#c0263c" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#sec)"/>
+<path d="M430 800 L430 785 L1174 785 L1174 517 L1160 517" fill="none" stroke="#007d79" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="7 5" marker-end="url(#obs)"/></svg>
