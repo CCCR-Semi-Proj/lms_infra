@@ -39,30 +39,7 @@
 
 ## 네트워크
 
-```mermaid
-flowchart TB
-  NET((인터넷)) --> IGW[인터넷 게이트웨이]
-  subgraph VPC["VPC 10.0.0.0/16"]
-    IGW --> ALB
-    subgraph PUB["퍼블릭 서브넷 · 2a 10.0.0.0/24 · 2c 10.0.1.0/24"]
-      ALB["ALB (2a, 2c)"]
-      NAT["NAT Gateway (2a)"]
-    end
-    subgraph APP["앱 서브넷 · 2a 10.0.16.0/20 · 2c 10.0.32.0/20"]
-      N1["워커 2a"]
-      N2["워커 2c"]
-      L["Lambda"]
-    end
-    subgraph DATA["데이터 서브넷 · 2a 10.0.64.0/24 · 2c 10.0.65.0/24"]
-      R1[("RDS 주 :5432")] -. 동기 복제 .-> R2[("RDS 대기")]
-    end
-    ALB -->|3000~8080| N1 & N2
-    APP --> R1
-    APP -->|외부 호출| NAT
-  end
-  NAT --> IGW
-  APP -->|게이트웨이 엔드포인트| S3[("S3")]
-```
+[![네트워크 구성도](docs/images/network.svg)](docs/images/network.svg)
 
 | 라우트 테이블 | 서브넷 | 경로 |
 | --- | --- | --- |
@@ -81,66 +58,13 @@ flowchart TB
 
 ## 요청 흐름
 
-```mermaid
-sequenceDiagram
-  actor U as 수강생
-  participant A as ALB
-  participant P as api
-  participant D as RDS
-  participant G as LiteLLM
-  participant X as Bedrock · OpenAI · AWS 문서
-  participant W as review-worker
-  participant M as mcp
-  actor T as 강사
-  U->>A: HTTPS 질문
-  A->>P: /api
-  P->>P: 입력 검사(하네스)
-  P->>X: 질문 임베딩(OpenAI)
-  P->>D: 완료한 단원의 자료 검색(pgvector)
-  P->>X: 필요하면 AWS 문서 검색
-  P->>G: 답변 생성
-  G->>X: Bedrock 호출
-  P->>P: 출력 검사(하네스)
-  P->>D: 대화, 토큰, 비용 저장
-  P-->>U: 답변과 근거
-  U->>P: 이의신청
-  P->>D: 작업 등록
-  W->>D: 작업 가져오기
-  W->>M: 학습 이력 조회
-  W->>G: 재평가
-  G->>X: Bedrock 호출
-  W->>D: 체크포인트 저장 후 강사 결정 대기
-  T->>P: 승인 또는 거절
-  P->>D: 결정 저장
-  W->>D: 같은 thread_id로 재개
-  W->>M: 승인이면 성적 정정 1회
-```
+[![요청 흐름](docs/images/request-flow.svg)](docs/images/request-flow.svg)
 
 대기 상태를 메모리가 아니라 RDS에 저장하므로, 결정을 기다리는 동안 파드가 바뀌어도 이어서 처리한다.
 
 ## 배포와 모니터링
 
-```mermaid
-flowchart TB
-  subgraph CD["배포"]
-    DEV[개발자] -->|PR 머지| GH["GitHub Actions<br/>(OIDC)"]
-    GH -->|커밋 해시 태그| ECR[(ECR)]
-    GH -->|이미지 갱신| LMB[Lambda]
-    GH -->|태그 커밋| GIT["lms_infra<br/>values-aws.yaml"]
-    GIT -->|3분마다 확인| ARGO[Argo CD]
-    ARGO -->|migrate → 앱 → seed| APP
-    ECR -->|이미지| APP
-  end
-  APP["lms 앱"]
-  subgraph OBS["모니터링"]
-    APP -->|지표| PROM[Prometheus] --> GRA[Grafana]
-    APP -->|트레이스| OTEL[OTel Collector] --> TEMPO[Tempo] --> GRA
-    APP -->|로그| FB[Fluent Bit] --> CW["CloudWatch Logs"] & S3[(S3)]
-    CWM["CloudWatch 지표"] --> GRA
-    PROM --> AM[Alertmanager] --> N8N[n8n] --> SLACK[Slack]
-    CWM -->|ALB 5xx, RDS CPU| SNS[SNS] --> MAIL[이메일]
-  end
-```
+[![배포와 모니터링](docs/images/deploy-monitoring.svg)](docs/images/deploy-monitoring.svg)
 
 - 배포 기준은 Git 하나다. 클러스터를 직접 바꾸면 Argo CD가 되돌린다. 롤백은 태그 커밋을 `git revert`한다
 - 이미지 태그는 커밋 해시만 쓰고, ECR에서 같은 태그를 덮어쓸 수 없다. 최근 20개만 보관한다

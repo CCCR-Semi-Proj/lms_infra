@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 850" width="1200" height="850" font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif"><title>네트워크 구성도</title><defs><marker id="user" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1d6fd8"/></marker><marker id="ext" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8a3ffc"/></marker><marker id="doc" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#198038"/></marker><marker id="dep" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#d9730d"/></marker><marker id="obs" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#007d79"/></marker><marker id="sec" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#c0263c"/></marker><marker id="db" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#444c56"/></marker></defs><style>.t{font-size:18px;font-weight:700;text-anchor:middle;fill:#1f2328}.s{font-size:14px;text-anchor:middle;fill:#57606a}.g{font-size:16px;font-weight:700}.b{font-size:13px;font-weight:700;text-anchor:middle}.h{font-size:22px;font-weight:700;fill:#1f2328}.num{font-size:16px;font-weight:700;text-anchor:middle;fill:#fff}</style><rect width="1200" height="850" rx="14" fill="#fff"/><rect x="220" y="40" width="740" height="740" rx="12" fill="#f6faf4" stroke="#4d8a2b" stroke-width="1.5"/>
+<text x="236" y="64" class="g" style="fill:#4d8a2b;">VPC 10.0.0.0/16</text>
+<rect x="240" y="160" width="345" height="608" rx="12" fill="none" stroke="#8c959f" stroke-width="1.5" stroke-dasharray="7 5"/>
+<text x="412.5" y="758" class="g" style="fill:#6e7781;text-anchor:middle">가용 영역 2a</text>
+<rect x="595" y="160" width="345" height="608" rx="12" fill="none" stroke="#8c959f" stroke-width="1.5" stroke-dasharray="7 5"/>
+<text x="767.5" y="758" class="g" style="fill:#6e7781;text-anchor:middle">가용 영역 2c</text>
+<rect x="250" y="172" width="680" height="150" rx="8" fill="#e3f1da" stroke="#a9cf93" stroke-width="1.5"/>
+<text x="264" y="309" class="s" style="text-anchor:start">퍼블릭 서브넷 · 10.0.0.0/24</text>
+<text x="916" y="309" class="s" style="text-anchor:end">퍼블릭 서브넷 · 10.0.1.0/24</text>
+<rect x="250" y="352" width="680" height="180" rx="8" fill="#e4eefb" stroke="#a5c4ec" stroke-width="1.5"/>
+<text x="264" y="519" class="s" style="text-anchor:start">앱 서브넷 · 10.0.16.0/20</text>
+<text x="916" y="519" class="s" style="text-anchor:end">앱 서브넷 · 10.0.32.0/20</text>
+<rect x="250" y="582" width="680" height="150" rx="8" fill="#efe6fb" stroke="#c3a6ec" stroke-width="1.5"/>
+<text x="264" y="719" class="s" style="text-anchor:start">데이터 서브넷 · 10.0.64.0/24</text>
+<text x="916" y="719" class="s" style="text-anchor:end">데이터 서브넷 · 10.0.65.0/24</text>
+<rect x="20" y="85" width="160" height="70" rx="10" fill="#fff" stroke="#1d6fd8" stroke-width="1.8"/>
+<path d="M30 85.9H170A9.1 9.1 0 0 1 179.1 95V92H20.9V95A9.1 9.1 0 0 1 30 85.9z" fill="#1d6fd8"/>
+<text x="100.0" y="119" class="t">사용자</text>
+<text x="100.0" y="139" class="s">브라우저</text>
+<rect x="1010" y="75" width="170" height="90" rx="10" fill="#fff" stroke="#8a3ffc" stroke-width="1.8"/>
+<path d="M1020 75.9H1170A9.1 9.1 0 0 1 1179.1 85V82H1010.9V85A9.1 9.1 0 0 1 1020 75.9z" fill="#8a3ffc"/>
+<text x="1095.0" y="109" class="t">외부 API</text>
+<text x="1095.0" y="129" class="s">Bedrock · OpenAI</text>
+<text x="1095.0" y="149" class="s">Slack · AWS 문서</text>
+<rect x="500" y="92" width="180" height="46" rx="10" fill="#fff" stroke="#1d6fd8" stroke-width="1.8"/>
+<path d="M510 92.9H670A9.1 9.1 0 0 1 679.1 102V99H500.9V102A9.1 9.1 0 0 1 510 92.9z" fill="#1d6fd8"/>
+<text x="590.0" y="124" class="t">인터넷 게이트웨이</text>
+<rect x="268" y="200" width="160" height="82" rx="10" fill="#fff" stroke="#8a3ffc" stroke-width="1.8"/>
+<path d="M278 200.9H418A9.1 9.1 0 0 1 427.1 210V207H268.9V210A9.1 9.1 0 0 1 278 200.9z" fill="#8a3ffc"/>
+<text x="348.0" y="240" class="t">NAT Gateway</text>
+<text x="348.0" y="260" class="s">1개 (2a)</text>
+<rect x="470" y="200" width="442" height="82" rx="10" fill="#fff" stroke="#1d6fd8" stroke-width="1.8"/>
+<path d="M480 200.9H902A9.1 9.1 0 0 1 911.1 210V207H470.9V210A9.1 9.1 0 0 1 480 200.9z" fill="#1d6fd8"/>
+<text x="691.0" y="240" class="t">ALB</text>
+<text x="691.0" y="260" class="s">2a와 2c에 걸침 · HTTPS 443</text>
+<rect x="268" y="398" width="300" height="90" rx="10" fill="#fff" stroke="#1d6fd8" stroke-width="1.8"/>
+<path d="M278 398.9H558A9.1 9.1 0 0 1 567.1 408V405H268.9V408A9.1 9.1 0 0 1 278 398.9z" fill="#1d6fd8"/>
+<text x="418.0" y="442" class="t">워커 노드 2a</text>
+<text x="418.0" y="462" class="s">web · api · LiteLLM 각 1개</text>
+<rect x="612" y="398" width="160" height="90" rx="10" fill="#fff" stroke="#1d6fd8" stroke-width="1.8"/>
+<path d="M622 398.9H762A9.1 9.1 0 0 1 771.1 408V405H612.9V408A9.1 9.1 0 0 1 622 398.9z" fill="#1d6fd8"/>
+<text x="692.0" y="442" class="t">워커 노드 2c</text>
+<text x="692.0" y="462" class="s">같은 앱 각 1개</text>
+<rect x="792" y="398" width="120" height="90" rx="10" fill="#fff" stroke="#198038" stroke-width="1.8"/>
+<path d="M802 398.9H902A9.1 9.1 0 0 1 911.1 408V405H792.9V408A9.1 9.1 0 0 1 802 398.9z" fill="#198038"/>
+<text x="852.0" y="442" class="t">Lambda</text>
+<text x="852.0" y="462" class="s">임베딩 (2a, 2c)</text>
+<rect x="268" y="612" width="300" height="80" rx="10" fill="#fff" stroke="#444c56" stroke-width="1.8"/>
+<path d="M278 612.9H558A9.1 9.1 0 0 1 567.1 622V619H268.9V622A9.1 9.1 0 0 1 278 612.9z" fill="#444c56"/>
+<text x="418.0" y="651" class="t">RDS 주</text>
+<text x="418.0" y="671" class="s">PostgreSQL + pgvector</text>
+<rect x="612" y="612" width="300" height="80" rx="10" fill="#fff" stroke="#444c56" stroke-width="1.8"/>
+<path d="M622 612.9H902A9.1 9.1 0 0 1 911.1 622V619H612.9V622A9.1 9.1 0 0 1 622 612.9z" fill="#444c56"/>
+<text x="762.0" y="651" class="t">RDS 대기</text>
+<text x="762.0" y="671" class="s">장애가 나면 주 역할로 전환</text>
+<rect x="1010" y="400" width="170" height="88" rx="10" fill="#fff" stroke="#198038" stroke-width="1.8"/>
+<path d="M1020 400.9H1170A9.1 9.1 0 0 1 1179.1 410V407H1010.9V410A9.1 9.1 0 0 1 1020 400.9z" fill="#198038"/>
+<text x="1095.0" y="443" class="t">S3</text>
+<text x="1095.0" y="463" class="s">강의 원본 · 로그</text>
+<text x="1095" y="512" class="s">게이트웨이 엔드포인트</text>
+<text x="1095" y="532" class="s">(NAT를 거치지 않음)</text>
+<text x="1095" y="640" class="s">데이터 서브넷은</text>
+<text x="1095" y="660" class="s">인터넷 경로가 없다</text>
+<path d="M236 818h34" stroke="#1d6fd8" stroke-width="3"/>
+<text x="278" y="823" class="s" style="text-anchor:start">들어오는 요청</text>
+<path d="M420 818h34" stroke="#8a3ffc" stroke-width="3"/>
+<text x="462" y="823" class="s" style="text-anchor:start">나가는 호출</text>
+<path d="M590 818h34" stroke="#198038" stroke-width="3"/>
+<text x="632" y="823" class="s" style="text-anchor:start">S3</text>
+<path d="M690 818h34" stroke="#444c56" stroke-width="3"/>
+<text x="732" y="823" class="s" style="text-anchor:start">DB</text>
+<path d="M180 120 L500 120" fill="none" stroke="#1d6fd8" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#user)"/>
+<rect x="273" y="108" width="54" height="24" rx="12" fill="#eaf2fd" stroke="#1d6fd8" stroke-width="1"/>
+<text x="300" y="125" class="b" style="fill:#1d6fd8;">HTTPS</text>
+<path d="M590 138 L590 200" fill="none" stroke="#1d6fd8" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#user)"/>
+<path d="M449 398 L449 241 L428 241" fill="none" stroke="#8a3ffc" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#ext)"/>
+<rect x="411" y="325" width="76" height="24" rx="12" fill="#f4edff" stroke="#8a3ffc" stroke-width="1"/>
+<text x="449" y="342" class="b" style="fill:#8a3ffc;">외부 호출</text>
+<path d="M348 200 L348 104 L500 104" fill="none" stroke="#8a3ffc" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#ext)"/>
+<path d="M680 115 L1010 115" fill="none" stroke="#8a3ffc" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#ext)"/>
+<rect x="743" y="103" width="155" height="24" rx="12" fill="#f4edff" stroke="#8a3ffc" stroke-width="1"/>
+<text x="820" y="120" class="b" style="fill:#8a3ffc;">NAT의 고정 IP로 나감</text>
+<path d="M536 282 L536 398" fill="none" stroke="#1d6fd8" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#user)"/>
+<rect x="494" y="325" width="84" height="24" rx="12" fill="#eaf2fd" stroke="#1d6fd8" stroke-width="1"/>
+<text x="536" y="342" class="b" style="fill:#1d6fd8;">3000~8080</text>
+<path d="M692 282 L692 398" fill="none" stroke="#1d6fd8" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#user)"/>
+<rect x="650" y="325" width="84" height="24" rx="12" fill="#eaf2fd" stroke="#1d6fd8" stroke-width="1"/>
+<text x="692" y="342" class="b" style="fill:#1d6fd8;">3000~8080</text>
+<path d="M930 444 L1010 444" fill="none" stroke="#198038" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#doc)"/>
+<path d="M418 532 L418 612" fill="none" stroke="#444c56" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#db)"/>
+<rect x="334" y="545" width="168" height="24" rx="12" fill="#f1f3f5" stroke="#444c56" stroke-width="1"/>
+<text x="418" y="562" class="b" style="fill:#444c56;">5432 · 앱 서브넷에서만</text>
+<path d="M568 652 L612 652" fill="none" stroke="#444c56" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#db)"/>
+<text x="590" y="600" class="b" style="fill:#444c56;text-anchor:middle">동기 복제</text></svg>
