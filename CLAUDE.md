@@ -44,7 +44,7 @@ charts/monitoring/   kube-prometheus-stack·tempo·otel-collector·fluent-bit �
 envs/                values-aws.yaml, values-local.yaml
 argocd/addons/       애드온 Application (ALB Controller, External Secrets, platform)
 argocd/platform/     PriorityClass, ClusterSecretStore, 네임스페이스
-scripts/             db-init.sql, probe.sh
+scripts/             db-init.sql, probe.py
 ```
 
 ## 반드시 지킬 것

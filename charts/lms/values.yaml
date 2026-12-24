@@ -70,8 +70,8 @@ api:
   port: 8000
   command: [uvicorn, app.main:app, --host, 0.0.0.0, --port, "8000"]
   priorityClassName: lms-high
-  # 백엔드는 지금 GET /health만 있다. /readyz·/healthz가 생기면 경로만 바꾼다
-  probes: {readinessPath: /health, livenessPath: /health}
+  # /readyz는 DB 연결까지 본다. liveness는 DB 장애조치 중 재시작하지 않게 /healthz를 쓴다
+  probes: {readinessPath: /readyz, livenessPath: /healthz}
   zoneSpread: true          # topology.kubernetes.io/zone, maxSkew 1, DoNotSchedule
   pdb: {minAvailable: 1}
   env: {}
