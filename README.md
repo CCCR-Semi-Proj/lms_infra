@@ -211,9 +211,13 @@ fields @timestamp, service, message, status_code
 
 ## 삭제 순서
 
+명령과 확인 방법은 [docs/teardown.md](docs/teardown.md)에 있다.
+
 1. `enable_alb_record = false`로 apply (Alias 레코드 제거. ALB가 없으면 plan이 실패한다)
-2. Argo CD Application과 Ingress 삭제 (ALB 제거)
-3. PVC 삭제 (EBS 볼륨 제거)
-4. `terraform destroy`
-5. state 버킷 삭제
-6. 가비아에서 sjinfra.kr 자동 갱신 끄기
+2. Argo CD Application 3개(lms, monitoring, platform) 삭제 (지운 것을 되살리지 않게)
+3. Ingress 삭제 (ALB 제거)
+4. 네임스페이스 lms, monitoring 삭제 (PVC와 EBS 볼륨 제거)
+5. `terraform destroy`
+6. 수동 RDS 스냅샷 삭제, 남은 리소스 확인
+7. state 버킷 삭제
+8. 외부 키 폐기, 가비아에서 sjinfra.kr 자동 갱신 끄기
