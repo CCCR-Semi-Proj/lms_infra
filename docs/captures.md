@@ -28,5 +28,6 @@
 | [x] | `grafana-trace.png` | Grafana → 튜터 요청의 트레이스 | 처리 단계 |
 | [x] | `cloudwatch.png` | CloudWatch → 대시보드 lms-1jo | ALB, RDS, 임베딩 대기열 |
 | [x] | `alarm-slack.png` | Slack | 발생, 해결 메시지 |
+| [x] | `alarm-email-firing.png` | 이메일 | CloudWatch 알람 발생 2건(10:58 RDS 장애조치, 11:09 노드 중지) |
 | [x] | `alarm-email.png` | 이메일 | CloudWatch 알람 해결(ALARM → OK) |
 | [x] | `cost.png` | Cost Explorer, 일별 · 서비스별 | 12/22 이후 비용 |
